@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شراكتنا | كَنَف</title>
-<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات والشركات تُفتح بمسح رمز QR: تعريف مصغر بكَنَف وعدّاد ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين، ثم رسالة أنتم حجر الأساس مع آية وحديث عن أجر العطاء، ثم احتضان أسر بأسمائها، ثم اختيار الحملة والمساهمة، ثم بطاقة شراكة وزر واتساب ودعوة مؤسسة أخرى. أخضر داكن وكريمي وذهبي بخط تجوال.">
+<meta name="claude:search" content="تجربة تفاعلية لفتح شراكات مع المؤسسات العاملة في غزة تُفتح بمسح رمز QR: تعريف مصغر بكَنَف وعدّاد ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين، ثم قيمة الشراكة التكاملية، ثم مجالات عمل المؤسسة، ثم عدد الأسر التي تستقبلها بالإحالة، ثم حملة مشتركة، ثم بطاقة شراكة مبدئية وزر لتحديد موعد لقاء وترشيح مؤسسة أخرى. أخضر داكن وكريمي وذهبي بخط تجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f6f3ec;--card:#fff;--ink:#17211f;--mute:#66716e;--pd:#0a4a41;--gl:#c8963e;--gl2:#e3b868;--line:#e6e1d6;--lt:#f3f1ea}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 .ab p{color:var(--lt);font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.75;margin-top:10px}
 </style>
 <section class="step cur ab" data-dark="1" data-next="تعرّف علينا أكثر">
-<div><div class="lg" aria-hidden="true"></div><div class="lab">من نحن</div><h1>أهلًا بشركاء <span class="g">الوفاء</span></h1>
+<div><div class="lg" aria-hidden="true"></div><div class="lab">من نحن</div><h1>أهلًا <span class="g">بشركائنا</span></h1>
 <p>كَنَف بيتُ سندٍ لأسر الشهداء والأسرى والمفقودين في غزة؛ نروي حكايتهم بكرامة، ونبني حولهم سندًا دائمًا مع التجار والمؤسسات وأهل الخير.</p></div>
 </section>
 
@@ -68,22 +68,36 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 <div class="pil" id="pil"></div>
 </section>
 
-<!-- 1 cornerstone -->
+<!-- 1 value -->
 <style>
-.stone{display:grid;justify-items:center;gap:6px;margin-bottom:4px}
-.stone .row{display:flex;gap:6px}.stone i{width:34px;height:18px;border-radius:4px;background:#ffffff1f;opacity:0;transform:translateY(-14px)}
-.stone .base i{background:var(--gl);width:110px;height:24px}
-.cur .stone i{animation:drop .5s cubic-bezier(.2,1.3,.4,1) forwards}
-@keyframes drop{to{opacity:1;transform:none}}
-.ay{font-family:Amiri,serif;font-size:clamp(21px,5.6vw,25px);line-height:1.9;color:var(--lt);padding:16px 18px;border-radius:18px;background:#ffffff0a;border:1px solid #c8963e55}
-.ay small{display:block;font-family:Tajawal,sans-serif;font-size:13px;color:var(--gl2);font-weight:700;margin-top:2px}
+.vl{display:grid;gap:10px;text-align:start}
+.vi{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff22;opacity:0;transform:translateY(16px)}
+.cur .vi{animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}.cur .vi:nth-child(2){animation-delay:.15s}.cur .vi:nth-child(3){animation-delay:.3s}
+@keyframes up{to{opacity:1;transform:none}}
+.vi svg{flex:none;width:34px;height:34px;stroke:var(--gl2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vi b{display:block;font-size:18px;color:var(--lt)}.vi span{font-size:14.5px;color:#f3f1eabb}
 </style>
-<section class="step" data-dark="1" data-next="نعم، نحن لها">
-<div class="stone" aria-hidden="true"><div class="row"><i style="animation-delay:.9s"></i></div><div class="row"><i style="animation-delay:.6s"></i><i style="animation-delay:.7s"></i></div><div class="row"><i style="animation-delay:.3s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.4s"></i></div><div class="row base"><i style="animation-delay:.05s"></i></div></div>
-<h1>لستم داعمين عاديين<br><span class="g">أنتم حجر الأساس</span></h1>
-<p class="sub">عليكم يُبنى البيت الذي غاب سنده. وعندكم أمانة لا يحملها غير أهلها.</p>
-<div class="ay">"وَمَا أَنْفَقْتُمْ مِنْ شَيْءٍ فَهُوَ يُخْلِفُهُ"<small>[سبأ: 39] أجرٌ في الدنيا</small></div>
-<div class="ay">"أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا"<small>رواه البخاري · وأجرٌ في الآخرة</small></div>
+<section class="step" data-dark="1" data-next="كيف نتشارك؟">
+<h1>أنتم في الميدان<br><span class="g">ونحن بين الأسر</span></h1>
+<p class="sub">شراكة تكاملية: خبرتكم في العمل، ومعرفتنا بالأسر، فيصل الخير إلى أصحابه.</p>
+<div class="vl">
+<div class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="8" r="3.5"/><path d="M21 20v-1.5a3 3 0 0 0-3-3M3 20v-1.5a3 3 0 0 1 3-3"/></svg><div><b>أسر موثقة نحيلها إليكم</b><span>بموافقتها، وبحسب مجال عملكم</span></div></div>
+<div class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><div><b>حملات مشتركة باسمكم</b><span>نصل بها معًا إلى الداعمين</span></div></div>
+<div class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h11l5 5v11z"/><path d="M14 4v6h6M8 14h8M8 17h5"/></svg><div><b>توثيق الأثر</b><span>قصص وتقارير تدعم عملكم أمام مانحيكم</span></div></div>
+</div>
+</section>
+
+<!-- 4 contribution -->
+<style>
+.gv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gt{aspect-ratio:1/.72;border-radius:20px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--lt);font:800 clamp(18px,4.8vw,21px) Tajawal,sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:10px;transition:background .25s,border-color .25s}
+.gt svg{width:36px;height:36px;stroke:var(--gl2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gt[aria-pressed=true]{background:var(--gl);border-color:var(--gl);color:#1d1404;box-shadow:0 10px 30px #0004}.gt[aria-pressed=true] svg{stroke:#1d1404}
+</style>
+<section class="step" data-dark="1" data-next="التالي">
+<h2>في أي مجال <span class="g">تعملون؟</span></h2>
+<p class="sub">اختر مجالات عملكم</p>
+<div class="gv" id="gv"></div>
 </section>
 
 <!-- 2 adopt families -->
@@ -96,8 +110,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 .note b{color:var(--pd)}
 </style>
 <section class="step" data-next="التالي">
-<h2>احتضنوا أسرًا<br><span class="g">بأسمائها</span></h2>
-<p class="sub">نرشّح لكم ملفات أسر بعينها، تتابعونها باسمها حتى تقف على قدميها.</p>
+<h2>كم أسرة تستطيعون<br><span class="g">استقبالها؟</span></h2>
+<p class="sub">نحيل إليكم ملفات أسر موثقة بأسمائها، بحسب قدرتكم ومجال عملكم.</p>
 <div class="fam" id="fam"></div>
 <div class="note"><span aria-hidden="true" style="color:var(--gl);font-size:18px">◆</span><span><b>بموافقة الأسر وسرية تامة.</b> تصلكم الملفات بعد توقيع الشراكة، لا قبلها.</span></div>
 </section>
@@ -113,22 +127,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 .pl{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}.pl .x{color:var(--gl2)}.pl .on{background:#ffffff24;border-radius:8px;padding:3px 9px}
 .pn{font-weight:900;font-size:clamp(28px,8vw,38px);line-height:1.1}.pt{margin-top:10px;display:inline-block;border-top:2px solid var(--gl2);padding-top:6px;font-size:14px;font-weight:700;opacity:.9}
 </style>
-<section class="step" data-next="هذه حملتنا">
-<h2>وحملة <span class="g">تحمل اسمكم</span></h2>
+<section class="step" data-next="اصنع بطاقة شراكتنا">
+<h2>وحملة مشتركة <span class="g">تحمل اسمينا</span></h2>
 <div class="rail" id="rail"></div>
 <p class="sub" style="font-size:14px">اسحب لترى الحملات</p>
-</section>
-
-<!-- 4 contribution -->
-<style>
-.gv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gt{aspect-ratio:1/.72;border-radius:20px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--lt);font:800 clamp(18px,4.8vw,21px) Tajawal,sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:10px;transition:background .25s,border-color .25s}
-.gt svg{width:36px;height:36px;stroke:var(--gl2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.gt[aria-pressed=true]{background:var(--gl);border-color:var(--gl);color:#1d1404;box-shadow:0 10px 30px #0004}.gt[aria-pressed=true] svg{stroke:#1d1404}
-</style>
-<section class="step" data-dark="1" data-next="اصنع بطاقة شراكتنا">
-<h2>بماذا <span class="g">تساهمون؟</span></h2>
-<div class="gv" id="gv"></div>
 </section>
 
 <!-- 5 certificate -->
@@ -154,15 +156,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 <div class="burst" id="burst" aria-hidden="true"></div>
 <div class="cert">
 <div class="dm" aria-hidden="true"></div>
-<small>شريك الأساس</small>
+<small>شراكة مبدئية</small>
 <h3>كَنَف × مؤسستكم</h3>
 <div class="cn" id="cC"></div>
 <div class="tags" id="cG"></div>
-<p>ولكم الأجر في الدنيا والآخرة</p>
+<p>الخطوة التالية: لقاء تعارف نضع فيه تفاصيل الشراكة</p>
 </div>
 <div class="acts">
-<a class="btn gold" id="wa" href="#" target="_blank" rel="noopener">أرسلوا رغبتكم بالشراكة</a>
-<a class="ghost" id="inv" href="#" target="_blank" rel="noopener">ادعوا مؤسسة أخرى لتكون معكم</a>
+<a class="btn gold" id="wa" href="#" target="_blank" rel="noopener">لنحدد موعد اللقاء</a>
+<a class="ghost" id="inv" href="#" target="_blank" rel="noopener">رشّحوا مؤسسة شريكة أخرى</a>
 <button class="lnk" type="button" id="again">ابدأ من جديد</button>
 </div>
 </section>
@@ -182,7 +184,7 @@ const WA='';
 const P=[['ساعة من أجلهم','#ساعة_من_أجلهم','linear-gradient(160deg,#0f5f53,#06302a)'],['سلة الوفاء','#سلة_الوفاء','linear-gradient(160deg,#3c7177,#1f3f43)'],['عيدية من القلب','#عيدية_من_القلب','linear-gradient(160deg,#9a4766,#5a2238)'],['حقيبة الأمل','#حقيبة_الأمل','linear-gradient(160deg,#557a2c,#2b4113)'],['نُكمل عنه','#نكمل_عنه','linear-gradient(160deg,#2b5a91,#122c4f)'],['عن روح من تحب','#عن_روح_من_تحب','linear-gradient(160deg,#76507a,#3b2340)']];
 const I={fam:'<path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.2-7 9.6-7 9.6z"/>',food:'<path d="M4 11h16l-1.5 8a2 2 0 0 1-2 1.6h-9A2 2 0 0 1 5.5 19z"/><path d="M8 11l3-6M16 11l-3-6"/>',water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',med:'<rect x="3" y="8" width="18" height="11" rx="2"/><path d="M9 8V5h6v3M12 11v5M9.5 13.5h5"/>',tent:'<path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/>',edu:'<path d="M12 4l10 5-10 5L2 9z"/><path d="M6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/>'};
 const G=[['كفالة','fam'],['غذاء','food'],['ماء','water'],['دواء','med'],['إيواء','tent'],['تعليم','edu']];
-const F=[['أسرة واحدة','بداية الخير'],['خمس أسر','حيّ يتنفس'],['عشر أسر','شارع يعود'],['أكثر','نحدده معًا']];
+const F=[['عشرات الأسر','بداية الشراكة'],['مئات الأسر','شراكة ممتدة'],['آلاف الأسر','شراكة استراتيجية'],['حسب قدرتكم','نحدده معًا']];
 const PIL=[['نروي بكرامة','قصص موثقة بموافقة أصحابها، تُظهر الصمود لا البؤس.'],['نُسند بالشراكة','شراكات مع التجار والمؤسسات، بأثر معلن لكل مساهمة.'],['لا ننسى','قضايا الأسرى والمفقودين حاضرة دائمًا.']];
 const $=q=>document.querySelector(q),steps=[...document.querySelectorAll('.step')],gs=new Set();
 let s=0,pi=0,fi=-1;
@@ -209,10 +211,10 @@ function ui(){const st=steps[s],n=$('#next');
 function go(d){s=Math.max(0,Math.min(LAST,s+d));steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});if(s===LAST)build();if(s===1)runCnt();ui()}
 function build(){const g=[...gs].map(i=>G[i][0]);
  $('#cC').textContent='حملة '+P[pi][0];
- $('#cG').innerHTML=(fi>=0?[F[fi][0]+' بأسمائها']:[]).concat(g).map(x=>`<span>${x}</span>`).join('');
- const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+(fi>=0?'\nاحتضان: '+F[fi][0]:'')+'\nالحملة: '+P[pi][0]+(g.length?'\nمساهمتنا: '+g.join('، '):'');
+ $('#cG').innerHTML=(fi>=0?['إحالة '+F[fi][0]]:[]).concat(g).map(x=>`<span>${x}</span>`).join('');
+ const m='السلام عليكم، نرغب في فتح شراكة مع كَنَف وتحديد موعد لقاء تعارف.'+(g.length?'\nمجالات عملنا: '+g.join('، '):'')+(fi>=0?'\nالأسر التي نستطيع استقبالها: '+F[fi][0]:'')+'\nحملة مشتركة: '+P[pi][0];
  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
- const inv='السلام عليكم، تعرفنا على كَنَف التي تحتضن ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين في غزة، ونرشحكم لتكونوا شركاء معنا في هذا الخير:\n'+location.href.split('#')[0];
+ const inv='السلام عليكم، تعرفنا على كَنَف التي تحتضن ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين في غزة، ونرشحكم لفتح شراكة معها:\n'+location.href.split('#')[0];
  $('#inv').href='https://wa.me/?text='+encodeURIComponent(inv);
  $('#burst').innerHTML=Array.from({length:24},(_,i)=>{const a=i/24*6.283,r=120+Math.random()*130;return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${Math.random()*.2}s;background:${i%3?'#c8963e':'#0a4a41'}"></i>`}).join('')}
 $('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);
