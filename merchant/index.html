@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كن شريك الوفاء</title>
+<meta name="claude:search" content="صفحة جوال تفاعلية تُفتح بمسح رمز QR، تدعو التاجر إلى أن يكون شريك الوفاء مع كَنَف لأسر الشهداء والأسرى والمفقودين في غزة. فيها قصة قصيرة تُقلَّب، وبطاقات الحملات تُسحب جانبيًا، واختيار دور التاجر، وزر واتساب برسالة جاهزة. تصميم أخضر داكن وذهبي بخط تجوال.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1311);--alt:light-dark(#f5f4f0,#141c1a);--ink:light-dark(#1b2422,#e9eeec);--mute:light-dark(#5d6966,#a3b1ac);--line:light-dark(#e4e2dc,#28322f);--pd:#0a4a41;--gl:#c8963e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:800}.w{max-width:560px;margin:auto;padding-inline:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 22px;border-radius:6px;font:800 18px Tajawal,sans-serif;background:var(--gl);color:#1d1404;border:0;cursor:pointer;text-decoration:none;width:100%}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="background:#c8963e;color:#1d1404;text-align:center;font:800 14px Tajawal,sans-serif;padding:6px">نسخة تجريبية لعرض الفكرة</div>
+
+<style>
+.top{background:var(--pd);color:#fff;padding:22px 0 30px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 24px)}
+.top .w{position:relative}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.brand i{width:30px;height:30px;border:2px solid #fff;transform:rotate(45deg);display:grid;place-items:center}.brand i::after{content:"";width:11px;height:11px;background:var(--gl)}
+.top h1{font-size:clamp(30px,8vw,40px);margin:26px 0 8px}.top h1 span{color:var(--gl)}.top p{margin:0;color:#ffffffd6;font-size:18px}
+</style>
+<header class="top"><div class="w">
+<div class="brand"><i aria-hidden="true"></i>كَنَف</div>
+<h1 id="hello">أهلًا بكم..<br>هذه دعوتكم لتكونوا <span>شركاء الوفاء</span></h1>
+<p>دقيقتان فقط لتعرف كيف يمكن لمحلك أن يقف مع أسر الشهداء والأسرى والمفقودين في غزة.</p>
+</div></header>
+
+<style>
+section{padding:30px 0}.lab{color:light-dark(#9a6a1e,#d6a85a);font-weight:800;font-size:15px}
+.story{background:var(--alt);border-radius:16px;padding:24px;min-height:220px;display:grid;align-content:space-between;gap:16px}
+.story p{font-size:21px;font-weight:700;margin:0;line-height:1.6}.dots{display:flex;gap:6px}.dots i{flex:1;height:4px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--pd)}
+.snav{display:flex;gap:10px}.snav button{flex:1;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Tajawal,sans-serif;border-radius:6px;cursor:pointer}
+</style>
+<section><div class="w">
+<span class="lab">الحكاية في سطور</span>
+<div class="story" style="margin-top:10px"><div class="dots" id="dots"></div><p id="stxt"></p><div class="snav"><button id="sp" type="button">السابق</button><button id="sn" type="button">التالي</button></div></div>
+</div></section>
+
+<style>
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18px 14px;margin-inline:-18px}
+.cc{flex:0 0 78%;scroll-snap-align:center;border-radius:14px;color:#fff;padding:20px;min-height:190px;display:grid;align-content:end;gap:6px;position:relative;overflow:hidden}
+.cc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 20px)}.cc *{position:relative}
+.cc b{font-size:25px}.cc span{font-size:16px;opacity:.9}
+</style>
+<section style="padding-top:0"><div class="w">
+<span class="lab">حملاتنا</span><h2 style="font-size:26px">اسحب لترى الحملات</h2>
+<div class="rail" id="rail"></div>
+</div></section>
+
+<style>
+.roles{display:grid;gap:10px;margin-top:14px}
+.role{display:flex;gap:14px;align-items:flex-start;text-align:start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:16px;cursor:pointer;font:inherit;width:100%}
+.role[aria-pressed=true]{border-color:var(--pd);background:light-dark(#eaf3f0,#15302a)}
+.role i{width:24px;height:24px;border:2px solid var(--line);border-radius:50%;flex:none;margin-top:3px}.role[aria-pressed=true] i{border:7px solid var(--pd)}
+.role b{display:block;font-size:18px}.role span{color:var(--mute);font-size:15.5px}
+</style>
+<section style="background:var(--alt)"><div class="w">
+<span class="lab">اختر دورك</span><h2 style="font-size:26px">كيف تحب أن تشارك؟</h2>
+<p style="color:var(--mute);margin:6px 0 0">يمكنك اختيار أكثر من دور.</p>
+<div class="roles" id="roles"></div>
+<label style="display:grid;gap:6px;margin-top:18px;font-weight:700">اسم المحل
+<input id="shop" autocomplete="organization" placeholder="مثال: محلات النور" style="font:16px Tajawal,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
+</div></section>
+
+<style>
+.end{padding:34px 0 44px}.end p{color:var(--mute);margin:10px 0 0;font-size:15px;text-align:center}
+.after{margin-top:26px;border:1.5px dashed var(--gl);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center}
+.after .stk{width:64px;height:64px;flex:none;border-radius:50%;background:var(--pd);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;text-align:center;line-height:1.3;border:3px solid var(--gl)}
+#toast{position:fixed;bottom:16px;inset-inline:16px;background:#0a2420;color:#fff;padding:12px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+</style>
+<section class="end"><div class="w">
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">أرسل رغبتك عبر واتساب</a>
+<p id="wahint">في النسخة التجريبية يفتح واتساب برسالة جاهزة، وتختار أنت لمن ترسلها.</p>
+<div class="after"><div class="stk" aria-hidden="true">شريك<br>الوفاء</div><div><b>بعد انضمامك</b><div style="color:var(--mute);font-size:15.5px">تحصل على ملصق "شريك الوفاء" لواجهة محلك، يمسحه زبائنك فيعرفون أنك تقف مع الأسر.</div></div></div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// ===== رقم واتساب منسق الشراكات بالصيغة الدولية بلا + ولا مسافات، مثل 970599000000 =====
+const WA='';
+const STORY=['في غزة اليوم آلاف الأسر غاب عنها معيلها: شهيد، أو أسير، أو مفقود.','الأم تحمل البيت وحدها، والأطفال ينتظرون من يقف معهم.','نحن في كَنَف نروي حكايتهم بكرامة، ونبني لهم سندًا من أهل غزة أنفسهم.','وأنت، صاحب المحل الذي يعرفه الناس ويثقون به، تستطيع أن تكون جزءًا من هذا السند.'];
+const CAMPS=[['ساعة من أجلهم','أجر ساعة من عملك كل شهر','#0a4a41'],['سلة الوفاء','سلال رمضانية تصل بكرامة','#2f5d62'],['عيدية من القلب','فرحة العيد لكل طفل','#7d3550'],['حقيبة الأمل','حقيبة مدرسية لكل طفل','#3d5a1e'],['نُكمل عنه','نكمل حلمًا تركه الغائب','#1c3f6b'],['عن روح من تحب','صدقة جارية عن أحبتك','#5a3b5d']];
+const ROLES=[['خصم دائم للأسر','عبر "بطاقة الوفاء" في محلك'],['رعاية حملة','باسم محلك في رمضان أو العيد أو المدارس'],['رف "المعلّق"','زبائنك يدفعون ثمن قطعة معلّقة للأسر'],['تبرع عيني','سلع، أو كسوة، أو أدوات مدرسية'],['فرصة عمل','تدريب أو تشغيل لأحد أبناء الأسر']];
+const $=s=>document.querySelector(s);let si=0;const sel=new Set();
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2600)};
+const drawS=()=>{$('#stxt').textContent=STORY[si];$('#dots').innerHTML=STORY.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('');$('#sp').disabled=si===0;$('#sn').textContent=si===STORY.length-1?'إلى الحملات':'التالي'};
+$('#sp').onclick=()=>{if(si>0){si--;drawS()}};
+$('#sn').onclick=()=>{if(si<STORY.length-1){si++;drawS()}else $('#rail').scrollIntoView({behavior:'smooth',block:'center'})};
+drawS();
+$('#rail').innerHTML=CAMPS.map(([n,d,c])=>`<div class="cc" style="background:${c}"><b>${n}</b><span>${d}</span></div>`).join('');
+$('#roles').innerHTML=ROLES.map(([n,d],i)=>`<button class="role" type="button" aria-pressed="false" data-r="${i}"><i aria-hidden="true"></i><span><b>${n}</b><span>${d}</span></span></button>`).join('');
+$('#roles').onclick=e=>{const b=e.target.closest('.role');if(!b)return;const i=+b.dataset.r;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));upd()};
+function upd(){const shop=$('#shop').value.trim();const roles=[...sel].map(i=>ROLES[i][0]);
+ const msg='السلام عليكم، نرغب في أن نكون شركاء الوفاء مع كَنَف.'+(shop?'\nاسم المحل: '+shop:'')+(roles.length?'\nالدور الذي نختاره: '+roles.join('، '):'');
+ $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);}
+$('#shop').addEventListener('input',upd);
+
+// تحية باسم المحل إن وصل في الرابط بعد #
+try{const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(h&&h.length<40){$('#hello').firstChild.textContent='أهلًا بكم يا '+h+'..';$('#shop').value=h}}catch(_){}
+upd();
+}
+</script>
+</body>
+</html>
