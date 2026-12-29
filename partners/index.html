@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="step cur" data-s="0" aria-label="اسم المؤسسة">
 <h1>لنصنع<br><span class="g">شراكة تليق بكم</span></h1>
 <div class="lock" id="lock"><span class="k">كَنَف</span><span class="x">×</span><span class="o" id="lo">مؤسستكم</span></div>
-<label><span style="position:absolute;width:1px;height:1px;overflow:hidden">اسم المؤسسة</span><input class="inp" id="org" autocomplete="organization" placeholder="اكتب اسم مؤسستك"></label>
+<label><span style="position:absolute;width:1px;height:1px;overflow:hidden">اسم المؤسسة</span><input class="inp" id="org" autocomplete="organization" placeholder="اسم مؤسستك (اختياري)"></label>
 </section>
 
 <style>
@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <section class="step" data-s="2" aria-label="ما تقدمه المؤسسة">
 <h2>ماذا <span class="g">تقدمون؟</span></h2>
-<p class="sub">اختر ما يناسبكم، ولو أكثر من واحد</p>
+<p class="sub">اختر ما يناسبكم</p>
 <div class="gv" id="gv"></div>
 </section>
 
@@ -136,7 +136,7 @@ $('#burst').innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=120+Ma
 
 $('#org').addEventListener('input',()=>{const v=$('#org').value.trim();$('#lo').textContent=v||'مؤسستكم';$('#lock').classList.toggle('has',!!v);
  document.querySelectorAll('.pc .on').forEach(e=>e.textContent=org());btn()});
-$('#org').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#next').disabled)go(1)});
+$('#org').addEventListener('keydown',e=>{if(e.key==='Enter')go(1)});
 
 const rail=$('#rail');
 rail.addEventListener('scroll',()=>{const c=rail.getBoundingClientRect(),mid=c.left+c.width/2;let best=0,bd=1e9;
@@ -147,8 +147,8 @@ rail.addEventListener('click',e=>{const p=e.target.closest('.pc');if(p)p.scrollI
 $('#gv').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const i=+b.dataset.g;gs.has(i)?gs.delete(i):gs.add(i);b.setAttribute('aria-pressed',gs.has(i));btn()};
 
 function btn(){const n=$('#next');n.style.display=s===3?'none':'flex';
- n.disabled=(s===0&&!$('#org').value.trim())||(s===2&&!gs.size);
- n.textContent=s===1?'هذه حملتنا':s===2?'اصنع بطاقة شراكتنا':'التالي';
+ n.disabled=false;
+ n.textContent=s===0?($('#org').value.trim()?'التالي':'ابدأ'):s===1?'هذه حملتنا':'اصنع بطاقة شراكتنا';
  $('#back').classList.toggle('show',s>0&&s<3);
  document.querySelectorAll('#prog i').forEach((d,i)=>d.classList.toggle('on',i<=s))}
 
@@ -157,8 +157,8 @@ function go(d){s=Math.max(0,Math.min(3,s+d));
  if(s===3)build();btn();
  if(s===0)setTimeout(()=>$('#org').focus(),400)}
 function build(){const g=[...gs].map(i=>G[i][0]);$('#cO').textContent=org();$('#cC').textContent='حملة '+P[pi][0];
- $('#cG').innerHTML=g.map(x=>`<span>${x}</span>`).join('');
- const m='السلام عليكم، نرغب في الشراكة مع كَنَف.\nالمؤسسة: '+org()+'\nالحملة: '+P[pi][0]+'\nما نقدمه: '+g.join('، ');
+ $('#cG').style.display=g.length?'':'none';$('#cG').innerHTML=g.map(x=>`<span>${x}</span>`).join('');
+ const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+($('#org').value.trim()?'\nالمؤسسة: '+org():'')+'\nالحملة: '+P[pi][0]+(g.length?'\nما نقدمه: '+g.join('، '):'');
  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
  const b=$('#burst');b.innerHTML=b.innerHTML}
 $('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);
