@@ -27,6 +27,16 @@ h1,h2{font-weight:900;line-height:1.2}h1{font-size:clamp(34px,9vw,46px)}h2{font-
 .btn.gold{background:var(--gl);color:#1d1404}
 .back{background:none;border:0;color:var(--mute);font:700 15px Tajawal,sans-serif;cursor:pointer;padding:10px;visibility:hidden}.back.show{visibility:visible}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+
+body{transition:background-color .6s ease}
+body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45deg,#ffffff07 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,#ffffff07 0 1px,transparent 1px 34px)}
+.dk .brand{color:#f3f1ea}.dk .dm{border-color:#f3f1ea}.dk .prog i:not(.on){background:#ffffff30}
+.dk h2{color:#f3f1ea}.dk .g{color:#e3b868}
+.dk .gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dk .gt{aspect-ratio:1/.78;border-radius:20px;background:#ffffff08;border-color:#ffffff26;color:#f3f1ea;font-size:clamp(18px,4.8vw,21px);gap:12px}
+.dk .gt svg{width:38px;height:38px;stroke:#e3b868}
+.dk .gt[aria-pressed=true]{background:#c8963e;border-color:#c8963e;color:#1d1404;transform:none;box-shadow:0 10px 30px #0004}.dk .gt[aria-pressed=true] svg{stroke:#1d1404}
+.dk #next{background:#c8963e;color:#1d1404}.dk .back{color:#f3f1eabb}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -138,7 +148,7 @@ function btn(){const n=$('#next');n.style.display=s===2?'none':'flex';
 
 function go(d){s=Math.max(0,Math.min(2,s+d));
  steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});
- if(s===2)build();btn()}
+ document.body.classList.toggle('dk',s===1);if(s===2)build();btn()}
 function build(){const g=[...gs].map(i=>G[i][0]);$('#cO').textContent=org();$('#cC').textContent='حملة '+P[pi][0];
  $('#cG').style.display=g.length?'':'none';$('#cG').innerHTML=g.map(x=>`<span>${x}</span>`).join('');
  const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+'\nالحملة: '+P[pi][0]+(g.length?'\nمساهمتنا: '+g.join('، '):'');
