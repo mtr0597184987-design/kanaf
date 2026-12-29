@@ -31,14 +31,16 @@ svg.i{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .hd{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}.hd .w{display:flex;align-items:center;gap:20px;min-height:76px}
 .brand{display:flex;align-items:center;gap:12px}.brand .m{width:44px;height:44px;border:2px solid var(--pri);display:grid;place-items:center;transform:rotate(45deg)}.brand .m span{width:16px;height:16px;background:var(--gl)}
 .brand b{display:block;font-size:21px;line-height:1.2}.brand small{color:var(--mute);font-size:13px}
-.menu{display:flex;gap:2px;overflow-x:auto;margin-inline-start:auto}.menu a{flex:none;padding:8px 12px;font-weight:500;font-size:16px;border-bottom:2px solid transparent}.menu a:hover{color:var(--pri);border-color:var(--gl)}
-@media(max-width:900px){.hd .btn{display:none}.brand small{display:none}}
+.menu{display:flex;gap:2px;overflow-x:auto;margin-inline-start:auto}.menu a{flex:none;padding:8px 10px;font-weight:500;font-size:16px;border-bottom:2px solid transparent}.menu a:hover{color:var(--pri);border-color:var(--gl)}
+@media(min-width:901px){.menu .mo{display:none}}
+@media(max-width:1180px){.brand small{display:none}}
+@media(max-width:900px){.hd .btn{display:none}.hd .w{flex-wrap:wrap;gap:6px 20px;padding-block:10px}.menu{order:3;width:100%;margin:0 -8px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}}
 .brand b{font-size:26px}
 </style>
 <div class="util"><div class="w"><span>من أجل أسر الشهداء والأسرى والمفقودين في غزة</span></div></div>
 <header class="hd"><div class="w">
 <a class="brand" href="#top"><span class="m" aria-hidden="true"><span></span></span><span><b>كَنَف</b><small>في كنفنا أسر الشهداء والأسرى والمفقودين</small></span></a>
-<nav class="menu" aria-label="القائمة الرئيسية"><a href="#about">من نحن</a><a href="#programs">برامجنا</a><a href="#campaigns">الحملات</a><a href="#media">المركز الإعلامي</a><a href="#partners">الشراكات</a></nav>
+<nav class="menu" aria-label="القائمة الرئيسية"><a href="#about">من نحن</a><a href="#programs">برامجنا</a><a href="#campaigns">الحملات</a><a href="#hour">ساعة من أجلهم</a><a href="#media">المركز الإعلامي</a><a href="#partners">الشراكات</a><a class="mo" href="#donate">تبرع الآن</a></nav>
 <a class="btn" href="#donate">تبرع الآن</a>
 </div></header>
 
