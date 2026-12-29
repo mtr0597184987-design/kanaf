@@ -36,10 +36,15 @@ svg.i{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 @media(max-width:1180px){.brand small{display:none}}
 @media(max-width:900px){.hd .btn{display:none}.hd .w{flex-wrap:wrap;gap:6px 20px;padding-block:10px}.menu{order:3;width:100%;margin:0 -8px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}}
 .brand b{font-size:26px}
+.brand{gap:14px;align-items:center}
+.wm{display:grid;justify-items:center;line-height:1}
+.wm b{font-size:clamp(34px,3.2vw,44px)!important;font-weight:800;color:var(--pri);line-height:1.05;letter-spacing:0}
+.wm svg{width:100%;min-width:74px;height:12px;margin-top:-2px;fill:none;stroke:var(--gl);stroke-width:4;stroke-linecap:round}
+.brand small{border-inline-start:1.5px solid var(--line);padding-inline-start:14px;line-height:1.5}
 </style>
 <div class="util"><div class="w"><span>من أجل أسر الشهداء والأسرى والمفقودين في غزة</span></div></div>
 <header class="hd"><div class="w">
-<a class="brand" href="#top"><span class="m" aria-hidden="true"><span></span></span><span><b>كَنَف</b><small>في كنفنا أسر الشهداء والأسرى والمفقودين</small></span></a>
+<a class="brand" href="#top" aria-label="كَنَف، الصفحة الرئيسية"><span class="wm"><b>كَنَف</b><svg viewBox="0 0 120 22" aria-hidden="true"><path d="M4 4c14 14 34 16 56 16s42-2 56-16"/></svg></span><small>في كنفنا أسر الشهداء<br>والأسرى والمفقودين</small></a>
 <nav class="menu" aria-label="القائمة الرئيسية"><a href="#about">من نحن</a><a href="#programs">برامجنا</a><a href="#campaigns">الحملات</a><a href="#hour">ساعة من أجلهم</a><a href="#media">المركز الإعلامي</a><a href="#partners">الشراكات</a><a class="mo" href="#donate">تبرع الآن</a></nav>
 <a class="btn" href="#donate">تبرع الآن</a>
 </div></header>
@@ -213,7 +218,7 @@ dialog{border:0;padding:0;max-width:680px;width:calc(100% - 24px);background:var
 </style>
 <footer><div class="w">
 <div class="fg">
-<div><h3>كَنَف</h3><p style="margin:0">نروي قصص أسر الشهداء والأسرى والمفقودين بكرامة، ونبني لها شراكات تصنع أثرًا.</p></div>
+<div><div class="wm" style="justify-items:start;margin-bottom:10px"><b style="color:#fff">كَنَف</b><svg viewBox="0 0 120 22" aria-hidden="true" style="width:84px"><path d="M4 4c14 14 34 16 56 16s42-2 56-16"/></svg></div><p style="margin:0">نروي قصص أسر الشهداء والأسرى والمفقودين بكرامة، ونبني لها شراكات تصنع أثرًا.</p></div>
 <div><h3>روابط</h3><a href="#about">من نحن</a><a href="#programs">برامجنا</a><a href="#campaigns">الحملات</a><a href="#media">المركز الإعلامي</a><a href="#partners">الشراكات</a><a href="#donate">تبرع الآن</a></div>
 <div><h3>حملاتنا</h3><div id="fcamps"></div></div>
 <div><h3>منصاتنا الرسمية</h3><div class="s" id="fsoc" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
