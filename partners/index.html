@@ -4,131 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شراكتنا | كَنَف</title>
-<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات تُفتح بمسح رمز QR: تبدأ بتعريف مصغر بكَنَف وعدّاد ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين وركائزها، ثم يسحب الممثل ملصقات الحملات ليختار حملته، ثم يختار ما تقدمه مؤسسته، فتظهر بطاقة شراكة أنيقة باسمها مع زر واتساب. خلفية كريمية وأخضر داكن وذهبي بخط تجوال.">
+<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات والشركات تُفتح بمسح رمز QR: تعريف مصغر بكَنَف وعدّاد ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين، ثم رسالة أنتم حجر الأساس مع آية وحديث عن أجر العطاء، ثم احتضان أسر بأسمائها، ثم اختيار الحملة والمساهمة، ثم بطاقة شراكة وزر واتساب ودعوة مؤسسة أخرى. أخضر داكن وكريمي وذهبي بخط تجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f6f3ec;--card:#fff;--ink:#17211f;--mute:#66716e;--pd:#0a4a41;--gl:#c8963e;--gl2:#e3b868;--line:#e6e1d6}
+:root{color-scheme:light;--bg:#f6f3ec;--card:#fff;--ink:#17211f;--mute:#66716e;--pd:#0a4a41;--gl:#c8963e;--gl2:#e3b868;--line:#e6e1d6;--lt:#f3f1ea}
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;overflow:hidden}
-.app{height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:520px;margin:auto;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+body{background-color:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;overflow:hidden;transition:background-color .6s ease}
+body.dk{background-color:var(--pd);background-image:repeating-linear-gradient(45deg,#ffffff07 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,#ffffff07 0 1px,transparent 1px 34px)}
+.app{height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:520px;margin:auto;padding:18px 20px calc(16px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--pd)}
-.dm{width:22px;height:22px;border:2px solid var(--pd);transform:rotate(45deg);display:grid;place-items:center}.dm::after{content:"";width:8px;height:8px;background:var(--gl)}
-.prog{display:flex;gap:7px}.prog i{width:9px;height:9px;transform:rotate(45deg);background:var(--line);transition:.35s}.prog i.on{background:var(--gl);transform:rotate(45deg) scale(1.25)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--pd);transition:color .5s}
+.dm{width:22px;height:22px;border:2px solid currentColor;transform:rotate(45deg);display:grid;place-items:center}.dm::after{content:"";width:8px;height:8px;background:var(--gl)}
+.prog{display:flex;gap:7px}.prog i{width:8px;height:8px;transform:rotate(45deg);background:var(--line);transition:.35s}.prog i.on{background:var(--gl);transform:rotate(45deg) scale(1.25)}
+.dk .brand{color:var(--lt)}.dk .prog i:not(.on){background:#ffffff30}
 .stage{position:relative;overflow:hidden}
-.step{position:absolute;inset:0;display:grid;align-content:center;gap:18px;text-align:center;opacity:0;transform:translateX(-40px);pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.step{position:absolute;inset:0;display:grid;align-content:center;gap:18px;text-align:center;opacity:0;transform:translateX(-40px);pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:6px 2px}
 .step.cur{opacity:1;transform:none;pointer-events:auto}.step.past{transform:translateX(40px)}
-h1,h2{font-weight:900;line-height:1.2}h1{font-size:clamp(34px,9vw,46px)}h2{font-size:clamp(26px,7vw,34px)}
-.g{color:var(--gl)}.sub{color:var(--mute);font-size:17px}
-.btn{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--pd);color:#fff;font:800 19px Tajawal,sans-serif;cursor:pointer;transition:transform .15s,opacity .3s;text-decoration:none;display:flex;align-items:center;justify-content:center}
-.btn:active{transform:scale(.98)}.btn:disabled{opacity:.35;cursor:default}
-.btn.gold{background:var(--gl);color:#1d1404}
-.back{background:none;border:0;color:var(--mute);font:700 15px Tajawal,sans-serif;cursor:pointer;padding:10px;visibility:hidden}.back.show{visibility:visible}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
-
-body{transition:background-color .6s ease}
-body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45deg,#ffffff07 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,#ffffff07 0 1px,transparent 1px 34px)}
-.dk .brand{color:#f3f1ea}.dk .dm{border-color:#f3f1ea}.dk .prog i:not(.on){background:#ffffff30}
-.dk h2{color:#f3f1ea}.dk .g{color:#e3b868}
-.dk .gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dk .gt{aspect-ratio:1/.78;border-radius:20px;background:#ffffff08;border-color:#ffffff26;color:#f3f1ea;font-size:clamp(18px,4.8vw,21px);gap:12px}
-.dk .gt svg{width:38px;height:38px;stroke:#e3b868}
-.dk .gt[aria-pressed=true]{background:#c8963e;border-color:#c8963e;color:#1d1404;transform:none;box-shadow:0 10px 30px #0004}.dk .gt[aria-pressed=true] svg{stroke:#1d1404}
-.dk #next{background:#c8963e;color:#1d1404}.dk .back{color:#f3f1eabb}
+h1,h2{font-weight:900;line-height:1.2}h1{font-size:clamp(32px,8.6vw,44px)}h2{font-size:clamp(26px,7vw,34px)}
+.g{color:var(--gl)}.sub{color:var(--mute);font-size:17px;line-height:1.6}
+.dk h1,.dk h2{color:var(--lt)}.dk .g{color:var(--gl2)}.dk .sub{color:#f3f1eacc}
+.btn{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--pd);color:#fff;font:800 19px Tajawal,sans-serif;cursor:pointer;transition:transform .15s,background .4s;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn:active{transform:scale(.98)}.btn.gold,.dk #next{background:var(--gl);color:#1d1404}
+.back{background:none;border:0;color:var(--mute);font:700 15px Tajawal,sans-serif;cursor:pointer;padding:8px;visibility:hidden}.back.show{visibility:visible}.dk .back{color:#f3f1eabb}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="dk">
 <div class="app">
-<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
+<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"></div></header>
 
-<main class="stage" id="stage">
+<main class="stage">
 
-
+<!-- 0 intro -->
 <style>
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12%;margin-inline:-20px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.pc{flex:0 0 76%;scroll-snap-align:center;aspect-ratio:4/5;max-height:46svh;border-radius:22px;color:#fff;padding:20px;display:grid;align-content:space-between;text-align:start;position:relative;overflow:hidden;transform:scale(.9);opacity:.55;transition:transform .35s,opacity .35s;box-shadow:0 24px 50px #0a4a4133}
+.cnt{font-weight:900;font-size:clamp(90px,28vw,150px);line-height:1;color:var(--gl2);font-variant-numeric:tabular-nums}
+.cntl{font-weight:900;font-size:clamp(28px,8vw,40px);color:var(--lt);margin-top:2px}
+.cnts{color:#f3f1eacc;font-size:18px;font-weight:700;margin-top:6px}
+.pil{display:grid;gap:10px}
+.pb{display:grid;text-align:start;padding:14px 18px;border-radius:16px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--lt);font:inherit;cursor:pointer;transition:background .3s,border-color .3s}
+.pb b{font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pb b::after{content:"+";color:var(--gl2);font-size:22px;transition:transform .3s}
+.pb span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;color:#f3f1eacc;font-size:15.5px;font-weight:500}.pb span>i{overflow:hidden;font-style:normal}
+.pb[aria-expanded=true]{background:#c8963e1f;border-color:var(--gl)}.pb[aria-expanded=true] b::after{transform:rotate(45deg)}.pb[aria-expanded=true] span{grid-template-rows:1fr;margin-top:6px}
+</style>
+<section class="step cur" data-dark="1" data-next="أكمل">
+<div><div class="cnt" id="cnt">0</div><div class="cntl">ألف أسرة</div><div class="cnts">بين شهداء وأسرى ومفقودين، في كنف كَنَف</div></div>
+<div class="pil" id="pil"></div>
+</section>
+
+<!-- 1 cornerstone -->
+<style>
+.stone{display:grid;justify-items:center;gap:6px;margin-bottom:4px}
+.stone .row{display:flex;gap:6px}.stone i{width:34px;height:18px;border-radius:4px;background:#ffffff1f;opacity:0;transform:translateY(-14px)}
+.stone .base i{background:var(--gl);width:110px;height:24px}
+.cur .stone i{animation:drop .5s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes drop{to{opacity:1;transform:none}}
+.ay{font-family:Amiri,serif;font-size:clamp(21px,5.6vw,25px);line-height:1.9;color:var(--lt);padding:16px 18px;border-radius:18px;background:#ffffff0a;border:1px solid #c8963e55}
+.ay small{display:block;font-family:Tajawal,sans-serif;font-size:13px;color:var(--gl2);font-weight:700;margin-top:2px}
+</style>
+<section class="step" data-dark="1" data-next="نعم، نحن لها">
+<div class="stone" aria-hidden="true"><div class="row"><i style="animation-delay:.9s"></i></div><div class="row"><i style="animation-delay:.6s"></i><i style="animation-delay:.7s"></i></div><div class="row"><i style="animation-delay:.3s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.4s"></i></div><div class="row base"><i style="animation-delay:.05s"></i></div></div>
+<h1>لستم داعمين عاديين<br><span class="g">أنتم حجر الأساس</span></h1>
+<p class="sub">عليكم يُبنى البيت الذي غاب سنده. وعندكم أمانة لا يحملها غير أهلها.</p>
+<div class="ay">"وَمَا أَنْفَقْتُمْ مِنْ شَيْءٍ فَهُوَ يُخْلِفُهُ"<small>[سبأ: 39] أجرٌ في الدنيا</small></div>
+<div class="ay">"أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا"<small>رواه البخاري · وأجرٌ في الآخرة</small></div>
+</section>
+
+<!-- 2 adopt families -->
+<style>
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fo{padding:20px 10px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:900 20px Tajawal,sans-serif;cursor:pointer;transition:.25s;display:grid;gap:4px}
+.fo small{font-size:13.5px;font-weight:700;color:var(--mute)}
+.fo[aria-pressed=true]{background:var(--pd);border-color:var(--pd);color:#fff;transform:translateY(-3px);box-shadow:0 12px 28px #0a4a4133}.fo[aria-pressed=true] small{color:var(--gl2)}
+.note{display:flex;gap:10px;align-items:flex-start;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mute)}
+.note b{color:var(--pd)}
+</style>
+<section class="step" data-next="التالي">
+<h2>احتضنوا أسرًا<br><span class="g">بأسمائها</span></h2>
+<p class="sub">نرشّح لكم ملفات أسر بعينها، تتابعونها باسمها حتى تقف على قدميها.</p>
+<div class="fam" id="fam"></div>
+<div class="note"><span aria-hidden="true" style="color:var(--gl);font-size:18px">◆</span><span><b>بموافقة الأسر وسرية تامة.</b> تصلكم الملفات بعد توقيع الشراكة، لا قبلها.</span></div>
+</section>
+
+<!-- 3 campaigns -->
+<style>
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12%;margin-inline:-20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.pc{flex:0 0 76%;scroll-snap-align:center;aspect-ratio:4/5;max-height:44svh;border-radius:22px;color:#fff;padding:20px;display:grid;align-content:space-between;text-align:start;position:relative;overflow:hidden;transform:scale(.9);opacity:.55;transition:transform .35s,opacity .35s;box-shadow:0 24px 50px #0a4a4133}
 .pc.act{transform:none;opacity:1}
 .pc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff0d 0 2px,transparent 2px 22px)}
 .pc::after{content:"";position:absolute;width:75%;aspect-ratio:1;border:2px solid #ffffff22;transform:rotate(45deg);inset-inline-end:-30%;top:-22%}
 .pc>*{position:relative;z-index:1}
-.pl{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}.pl .x{color:var(--gl2)}.pl .on{background:#ffffff24;border-radius:8px;padding:3px 9px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}.pl .x{color:var(--gl2)}.pl .on{background:#ffffff24;border-radius:8px;padding:3px 9px}
 .pn{font-weight:900;font-size:clamp(28px,8vw,38px);line-height:1.1}.pt{margin-top:10px;display:inline-block;border-top:2px solid var(--gl2);padding-top:6px;font-size:14px;font-weight:700;opacity:.9}
-.sw{font-size:14px;color:var(--mute)}
 </style>
-<style>
-.cnt{font-weight:900;font-size:clamp(90px,28vw,150px);line-height:1;color:#e3b868;font-variant-numeric:tabular-nums}
-.cntl{font-weight:900;font-size:clamp(28px,8vw,40px);color:#f3f1ea;margin-top:2px}
-.cnts{color:#f3f1eacc;font-size:18px;font-weight:700;margin-top:6px}
-.pil{display:grid;gap:10px;margin-top:6px}
-.pb{display:grid;text-align:start;padding:14px 18px;border-radius:16px;border:1.5px solid #ffffff26;background:#ffffff08;color:#f3f1ea;font:inherit;cursor:pointer;transition:background .3s,border-color .3s}
-.pb b{font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pb b::after{content:"+";color:#e3b868;font-size:22px;transition:transform .3s}
-.pb span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;color:#f3f1eacc;font-size:15.5px;font-weight:500}
-.pb span>i{overflow:hidden;font-style:normal}
-.pb[aria-expanded=true]{background:#c8963e1f;border-color:#c8963e}.pb[aria-expanded=true] b::after{transform:rotate(45deg)}
-.pb[aria-expanded=true] span{grid-template-rows:1fr;margin-top:6px}
-</style>
-<section class="step cur" data-s="0" aria-label="تعريف بكَنَف">
-<div><div class="cnt" id="cnt">0</div><div class="cntl">ألف أسرة</div><div class="cnts">بين شهداء وأسرى ومفقودين، في كنف كَنَف</div></div>
-<div class="pil" id="pil"></div>
-</section>
-<section class="step" data-s="1" aria-label="اختيار الحملة">
-<h1>شراكة <span class="g">تليق بكم</span></h1>
-<p class="sub">اختر الحملة التي تحمل اسمكم</p>
+<section class="step" data-next="هذه حملتنا">
+<h2>وحملة <span class="g">تحمل اسمكم</span></h2>
 <div class="rail" id="rail"></div>
-<p class="sw">اسحب لترى الحملات</p>
+<p class="sub" style="font-size:14px">اسحب لترى الحملات</p>
 </section>
 
+<!-- 4 contribution -->
 <style>
-.gv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.gt{aspect-ratio:1;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 15.5px Tajawal,sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:8px;transition:transform .2s,background .25s,border-color .25s}
-.gt svg{width:30px;height:30px;stroke:var(--pd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:.25s}
-.gt[aria-pressed=true]{background:var(--pd);border-color:var(--pd);color:#fff;transform:translateY(-3px)}.gt[aria-pressed=true] svg{stroke:var(--gl2)}
+.gv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gt{aspect-ratio:1/.72;border-radius:20px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--lt);font:800 clamp(18px,4.8vw,21px) Tajawal,sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:10px;transition:background .25s,border-color .25s}
+.gt svg{width:36px;height:36px;stroke:var(--gl2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gt[aria-pressed=true]{background:var(--gl);border-color:var(--gl);color:#1d1404;box-shadow:0 10px 30px #0004}.gt[aria-pressed=true] svg{stroke:#1d1404}
 </style>
-<section class="step" data-s="2" aria-label="مساهمة المؤسسة">
+<section class="step" data-dark="1" data-next="اصنع بطاقة شراكتنا">
 <h2>بماذا <span class="g">تساهمون؟</span></h2>
 <div class="gv" id="gv"></div>
 </section>
 
+<!-- 5 certificate -->
 <style>
-.cert{background:var(--pd);color:#fff;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden;box-shadow:0 30px 70px #0a4a4155;text-align:center}
+.cert{background:var(--pd);color:#fff;border-radius:24px;padding:24px 20px;position:relative;overflow:hidden;box-shadow:0 30px 70px #0a4a4155;text-align:center}
 .cert::before{content:"";position:absolute;inset:10px;border:1.5px solid #c8963e66;border-radius:18px;pointer-events:none}
-.cert .dm{margin:0 auto 14px;border-color:#fff;width:30px;height:30px}.cert .dm::after{width:11px;height:11px}
-.cert small{color:var(--gl2);font-weight:800;font-size:14px;letter-spacing:.3px}
-.cert h3{font-size:clamp(24px,6.6vw,30px);font-weight:900;margin:8px 0 4px;line-height:1.3}
-.cert .cn{font-size:20px;font-weight:800;color:var(--gl2)}
-.cert .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}.cert .tags span{background:#ffffff1c;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.cert .dm{margin:0 auto 12px;color:#fff;width:28px;height:28px}.cert .dm::after{width:10px;height:10px}
+.cert small{color:var(--gl2);font-weight:800;font-size:14px}
+.cert h3{font-size:clamp(23px,6.4vw,29px);font-weight:900;margin:6px 0 4px;line-height:1.3}
+.cert .cn{font-size:18px;font-weight:800;color:var(--gl2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.tags span{background:#ffffff1c;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.cert p{margin-top:14px;font-size:14.5px;color:#ffffffcc}
 .cur .cert{animation:rise .9s cubic-bezier(.2,1.2,.3,1) both}@keyframes rise{from{transform:translateY(40px) scale(.92);opacity:0}}
 .burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.burst i{position:absolute;top:30%;left:50%;width:10px;height:10px;background:var(--gl);transform:rotate(45deg);opacity:0}
+.burst i{position:absolute;top:30%;left:50%;width:10px;height:10px;transform:rotate(45deg);opacity:0}
 .cur .burst i{animation:fly 1.4s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(45deg) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(225deg) scale(1)}}
 .acts{display:grid;gap:10px}
-.lnk{color:var(--mute);font-size:15px;font-weight:700;background:none;border:0;cursor:pointer;font-family:inherit}
+.ghost{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--pd);background:transparent;color:var(--pd);font:800 17px Tajawal,sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.lnk{color:var(--mute);font-size:14.5px;font-weight:700;background:none;border:0;cursor:pointer;font-family:inherit}
 </style>
-<section class="step" data-s="3" aria-label="بطاقة الشراكة">
+<section class="step">
 <div class="burst" id="burst" aria-hidden="true"></div>
-<div class="cert" id="cert">
+<div class="cert">
 <div class="dm" aria-hidden="true"></div>
-<small>شراكة وفاء</small>
-<h3>كَنَف × <span id="cO">مؤسستكم</span></h3>
+<small>شريك الأساس</small>
+<h3>كَنَف × مؤسستكم</h3>
 <div class="cn" id="cC"></div>
 <div class="tags" id="cG"></div>
+<p>ولكم الأجر في الدنيا والآخرة</p>
 </div>
 <div class="acts">
 <a class="btn gold" id="wa" href="#" target="_blank" rel="noopener">أرسلوا رغبتكم بالشراكة</a>
+<a class="ghost" id="inv" href="#" target="_blank" rel="noopener">ادعوا مؤسسة أخرى لتكون معكم</a>
 <button class="lnk" type="button" id="again">ابدأ من جديد</button>
 </div>
 </section>
 
 </main>
 
-<footer style="display:grid;gap:6px">
-<button class="btn" id="next" type="button">اكتشف حملاتنا</button>
+<footer style="display:grid;gap:4px">
+<button class="btn" id="next" type="button">أكمل</button>
 <button class="back" id="back" type="button">رجوع</button>
 </footer>
 </div>
@@ -140,46 +169,43 @@ const WA='';
 const P=[['ساعة من أجلهم','#ساعة_من_أجلهم','linear-gradient(160deg,#0f5f53,#06302a)'],['سلة الوفاء','#سلة_الوفاء','linear-gradient(160deg,#3c7177,#1f3f43)'],['عيدية من القلب','#عيدية_من_القلب','linear-gradient(160deg,#9a4766,#5a2238)'],['حقيبة الأمل','#حقيبة_الأمل','linear-gradient(160deg,#557a2c,#2b4113)'],['نُكمل عنه','#نكمل_عنه','linear-gradient(160deg,#2b5a91,#122c4f)'],['عن روح من تحب','#عن_روح_من_تحب','linear-gradient(160deg,#76507a,#3b2340)']];
 const I={fam:'<path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.2-7 9.6-7 9.6z"/>',food:'<path d="M4 11h16l-1.5 8a2 2 0 0 1-2 1.6h-9A2 2 0 0 1 5.5 19z"/><path d="M8 11l3-6M16 11l-3-6"/>',water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',med:'<rect x="3" y="8" width="18" height="11" rx="2"/><path d="M9 8V5h6v3M12 11v5M9.5 13.5h5"/>',tent:'<path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/>',edu:'<path d="M12 4l10 5-10 5L2 9z"/><path d="M6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/>'};
 const G=[['كفالة','fam'],['غذاء','food'],['ماء','water'],['دواء','med'],['إيواء','tent'],['تعليم','edu']];
-const $=s=>document.querySelector(s),steps=[...document.querySelectorAll('.step')],gs=new Set();
-let s=0,pi=0;
-const org=()=>'مؤسستكم';
-
-$('#rail').innerHTML=P.map((p,i)=>`<div class="pc${i?'':' act'}" data-i="${i}" style="background:${p[2]}"><div class="pl"><span>كَنَف</span><span class="x">×</span><span class="on">مؤسستكم</span></div><div><div class="pn">${p[0]}</div><span class="pt">${p[1]}</span></div></div>`).join('');
+const F=[['أسرة واحدة','بداية الخير'],['خمس أسر','حيّ يتنفس'],['عشر أسر','شارع يعود'],['أكثر','نحدده معًا']];
+const PIL=[['نروي بكرامة','قصص موثقة بموافقة أصحابها، تُظهر الصمود لا البؤس.'],['نُسند بالشراكة','شراكات مع التجار والمؤسسات، بأثر معلن لكل مساهمة.'],['لا ننسى','قضايا الأسرى والمفقودين حاضرة دائمًا.']];
+const $=q=>document.querySelector(q),steps=[...document.querySelectorAll('.step')],gs=new Set();
+let s=0,pi=0,fi=-1;
+const LAST=steps.length-1;
+$('#prog').innerHTML=steps.map(()=>'<i></i>').join('');
+$('#pil').innerHTML=PIL.map(([t,d],i)=>`<button class="pb" type="button" aria-expanded="${i===0}"><b>${t}</b><span><i>${d}</i></span></button>`).join('');
+$('#pil').onclick=e=>{const b=e.target.closest('.pb');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!o)};
+$('#fam').innerHTML=F.map(([t,d],i)=>`<button class="fo" type="button" aria-pressed="false" data-f="${i}">${t}<small>${d}</small></button>`).join('');
+$('#fam').onclick=e=>{const b=e.target.closest('.fo');if(!b)return;fi=+b.dataset.f;document.querySelectorAll('.fo').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#rail').innerHTML=P.map((p,i)=>`<div class="pc${i?'':' act'}" style="background:${p[2]}"><div class="pl"><span>كَنَف</span><span class="x">×</span><span class="on">مؤسستكم</span></div><div><div class="pn">${p[0]}</div><span class="pt">${p[1]}</span></div></div>`).join('');
 $('#gv').innerHTML=G.map(([n,ic],i)=>`<button class="gt" type="button" aria-pressed="false" data-g="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg>${n}</button>`).join('');
-$('#burst').innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=120+Math.random()*120;return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${Math.random()*.2}s;background:${i%3?'#c8963e':'#0a4a41'}"></i>`}).join('');
-
-
+$('#gv').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const i=+b.dataset.g;gs.has(i)?gs.delete(i):gs.add(i);b.setAttribute('aria-pressed',gs.has(i))};
 const rail=$('#rail');
 rail.addEventListener('scroll',()=>{const c=rail.getBoundingClientRect(),mid=c.left+c.width/2;let best=0,bd=1e9;
  rail.querySelectorAll('.pc').forEach((p,i)=>{const r=p.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});
  if(best!==pi){pi=best;rail.querySelectorAll('.pc').forEach((p,i)=>p.classList.toggle('act',i===pi))}},{passive:true});
 rail.addEventListener('click',e=>{const p=e.target.closest('.pc');if(p)p.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 
-$('#gv').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const i=+b.dataset.g;gs.has(i)?gs.delete(i):gs.add(i);b.setAttribute('aria-pressed',gs.has(i));btn()};
-
-function btn(){const n=$('#next');n.style.display=s===3?'none':'flex';
- n.disabled=false;
- n.textContent=['اكتشف حملاتنا','هذه حملتنا','اصنع بطاقة شراكتنا'][s]||'';
- $('#back').classList.toggle('show',s===1||s===2);
+function ui(){const st=steps[s],n=$('#next');
+ document.body.classList.toggle('dk',!!st.dataset.dark);
+ n.style.display=s===LAST?'none':'flex';n.textContent=st.dataset.next||'التالي';
+ $('#back').classList.toggle('show',s>0&&s<LAST);
  document.querySelectorAll('#prog i').forEach((d,i)=>d.classList.toggle('on',i<=s))}
-
-function go(d){s=Math.max(0,Math.min(3,s+d));
- steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});
- document.body.classList.toggle('dk',s===0||s===2);if(s===3)build();btn()}
-function build(){const g=[...gs].map(i=>G[i][0]);$('#cO').textContent=org();$('#cC').textContent='حملة '+P[pi][0];
- $('#cG').style.display=g.length?'':'none';$('#cG').innerHTML=g.map(x=>`<span>${x}</span>`).join('');
- const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+'\nالحملة: '+P[pi][0]+(g.length?'\nمساهمتنا: '+g.join('، '):'');
+function go(d){s=Math.max(0,Math.min(LAST,s+d));steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});if(s===LAST)build();ui()}
+function build(){const g=[...gs].map(i=>G[i][0]);
+ $('#cC').textContent='حملة '+P[pi][0];
+ $('#cG').innerHTML=(fi>=0?[F[fi][0]+' بأسمائها']:[]).concat(g).map(x=>`<span>${x}</span>`).join('');
+ const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+(fi>=0?'\nاحتضان: '+F[fi][0]:'')+'\nالحملة: '+P[pi][0]+(g.length?'\nمساهمتنا: '+g.join('، '):'');
  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
- const b=$('#burst');b.innerHTML=b.innerHTML}
+ const inv='السلام عليكم، تعرفنا على كَنَف التي تحتضن ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين في غزة، ونرشحكم لتكونوا شركاء معنا في هذا الخير:\n'+location.href.split('#')[0];
+ $('#inv').href='https://wa.me/?text='+encodeURIComponent(inv);
+ $('#burst').innerHTML=Array.from({length:24},(_,i)=>{const a=i/24*6.283,r=120+Math.random()*130;return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${Math.random()*.2}s;background:${i%3?'#c8963e':'#0a4a41'}"></i>`}).join('')}
 $('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);
-$('#again').onclick=()=>{s=2;go(-1)};
-
-const PIL=[['نروي بكرامة','قصص موثقة بموافقة أصحابها، تُظهر الصمود لا البؤس.'],['نُسند بالشراكة','شراكات مع التجار والمؤسسات، بأثر معلن لكل مساهمة.'],['لا ننسى','قضايا الأسرى والمفقودين حاضرة دائمًا.']];
-$('#pil').innerHTML=PIL.map(([t,d],i)=>`<button class="pb" type="button" aria-expanded="${i===0}"><b>${t}</b><span><i>${d}</i></span></button>`).join('');
-$('#pil').onclick=e=>{const b=e.target.closest('.pb');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!o)};
+$('#again').onclick=()=>{s=1;go(-1)};
 (function(){const el=$('#cnt');if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=13;return}const t0=performance.now()+300,D=1800;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=Math.round(13*e);if(k<1)requestAnimationFrame(f)})(performance.now())})();
-document.body.classList.add('dk');
-btn();
+ui();
 }
 </script>
 </body>
