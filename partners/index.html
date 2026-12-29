@@ -38,6 +38,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 
 <main class="stage">
 
+<!-- about -->
+<style>
+.ab .lg{width:74px;height:74px;border:3px solid var(--lt);transform:rotate(45deg);display:grid;place-items:center;margin:8px auto 34px}
+.ab .lg::after{content:"";width:26px;height:26px;background:var(--gl)}
+.cur .ab .lg{animation:spin 1.3s cubic-bezier(.2,.7,.2,1) both}@keyframes spin{from{transform:rotate(-135deg) scale(.4);opacity:0}}
+.ab .lab{color:var(--gl2);font-weight:800;font-size:16px}
+.ab p{color:var(--lt);font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.75;margin-top:10px}
+</style>
+<section class="step cur ab" data-dark="1" data-next="تعرّف علينا أكثر">
+<div><div class="lg" aria-hidden="true"></div><div class="lab">من نحن</div><h1>أهلًا بشركاء <span class="g">الوفاء</span></h1>
+<p>كَنَف بيتُ سندٍ لأسر الشهداء والأسرى والمفقودين في غزة؛ نروي حكايتهم بكرامة، ونبني حولهم سندًا دائمًا مع التجار والمؤسسات وأهل الخير.</p></div>
+</section>
+
 <!-- 0 intro -->
 <style>
 .cnt{font-weight:900;font-size:clamp(90px,28vw,150px);line-height:1;color:var(--gl2);font-variant-numeric:tabular-nums}
@@ -50,8 +63,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 .pb span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;color:#f3f1eacc;font-size:15.5px;font-weight:500}.pb span>i{overflow:hidden;font-style:normal}
 .pb[aria-expanded=true]{background:#c8963e1f;border-color:var(--gl)}.pb[aria-expanded=true] b::after{transform:rotate(45deg)}.pb[aria-expanded=true] span{grid-template-rows:1fr;margin-top:6px}
 </style>
-<section class="step cur" data-dark="1" data-next="أكمل">
-<div><div class="cnt" id="cnt">0</div><div class="cntl">ألف أسرة</div><div class="cnts">بين شهداء وأسرى ومفقودين، في كنف كَنَف</div></div>
+<section class="step" data-dark="1" data-next="أكمل">
+<div><div class="cnts" style="margin:0 0 4px">نحتضن</div><div class="cnt" id="cnt">0</div><div class="cntl">ألف أسرة</div><div class="cnts">بين شهداء وأسرى ومفقودين</div></div>
 <div class="pil" id="pil"></div>
 </section>
 
@@ -193,7 +206,7 @@ function ui(){const st=steps[s],n=$('#next');
  n.style.display=s===LAST?'none':'flex';n.textContent=st.dataset.next||'التالي';
  $('#back').classList.toggle('show',s>0&&s<LAST);
  document.querySelectorAll('#prog i').forEach((d,i)=>d.classList.toggle('on',i<=s))}
-function go(d){s=Math.max(0,Math.min(LAST,s+d));steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});if(s===LAST)build();ui()}
+function go(d){s=Math.max(0,Math.min(LAST,s+d));steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});if(s===LAST)build();if(s===1)runCnt();ui()}
 function build(){const g=[...gs].map(i=>G[i][0]);
  $('#cC').textContent='حملة '+P[pi][0];
  $('#cG').innerHTML=(fi>=0?[F[fi][0]+' بأسمائها']:[]).concat(g).map(x=>`<span>${x}</span>`).join('');
@@ -204,7 +217,7 @@ function build(){const g=[...gs].map(i=>G[i][0]);
  $('#burst').innerHTML=Array.from({length:24},(_,i)=>{const a=i/24*6.283,r=120+Math.random()*130;return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${Math.random()*.2}s;background:${i%3?'#c8963e':'#0a4a41'}"></i>`}).join('')}
 $('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);
 $('#again').onclick=()=>{s=1;go(-1)};
-(function(){const el=$('#cnt');if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=13;return}const t0=performance.now()+300,D=1800;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=Math.round(13*e);if(k<1)requestAnimationFrame(f)})(performance.now())})();
+function runCnt(){const el=$('#cnt');if(el.dataset.d)return;el.dataset.d=1;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=13;return}const t0=performance.now()+300,D=1800;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=Math.round(13*e);if(k<1)requestAnimationFrame(f)})(performance.now())}
 ui();
 }
 </script>
