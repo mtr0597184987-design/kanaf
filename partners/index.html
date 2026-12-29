@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شراكتنا | كَنَف</title>
+<link rel="icon" href="../img/favicon-64.png" type="image/png">
 <meta name="claude:search" content="تجربة تفاعلية لفتح شراكات مع المؤسسات العاملة في غزة تُفتح بمسح رمز QR: تعريف مصغر بكَنَف وعدّاد ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين، ثم قيمة الشراكة التكاملية، ثم مجالات عمل المؤسسة، ثم عدد الأسر التي تستقبلها بالإحالة، ثم حملة مشتركة، ثم بطاقة شراكة مبدئية وزر لتحديد موعد لقاء وترشيح مؤسسة أخرى. أخضر داكن وكريمي وذهبي بخط تجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
@@ -19,7 +20,8 @@ body.dk{background-color:var(--pd);background-image:repeating-linear-gradient(45
 .dm{width:22px;height:22px;border:2px solid currentColor;transform:rotate(45deg);display:grid;place-items:center}.dm::after{content:"";width:8px;height:8px;background:var(--gl)}
 .prog{display:flex;gap:7px}.prog i{width:8px;height:8px;transform:rotate(45deg);background:var(--line);transition:.35s}.prog i.on{background:var(--gl);transform:rotate(45deg) scale(1.25)}
 .site{font-size:14px;font-weight:800;color:var(--pd);text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px}.dk .site{color:var(--gl2)}
-.dk .brand{color:var(--lt)}.dk .prog i:not(.on){background:#ffffff30}
+.dk .brand{color:var(--lt)}
+.brand img{height:46px;width:auto;display:block}.lgl{display:none!important}.dk .lgl{display:block!important}.dk .lgd{display:none!important}.dk .prog i:not(.on){background:#ffffff30}
 .stage{position:relative;overflow:hidden}
 .step{position:absolute;inset:0;display:grid;align-content:center;gap:18px;text-align:center;opacity:0;transform:translateX(-40px);pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:6px 2px}
 .step.cur{opacity:1;transform:none;pointer-events:auto}.step.past{transform:translateX(40px)}
@@ -35,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 </head>
 <body class="dk">
 <div class="app">
-<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div style="display:flex;align-items:center;gap:14px"><div class="prog" id="prog" aria-hidden="true"></div><a class="site" href="https://mtr0597184987-design.github.io/kanaf/" target="_blank" rel="noopener">الموقع</a></div></header>
+<header class="top"><div class="brand"><img class="lgd" src="../img/kanaf-logo.png" alt="كَنَف"><img class="lgl" src="../img/kanaf-logo-light.png" alt="كَنَف"></div><div style="display:flex;align-items:center;gap:14px"><div class="prog" id="prog" aria-hidden="true"></div><a class="site" href="https://mtr0597184987-design.github.io/kanaf/" target="_blank" rel="noopener">الموقع</a></div></header>
 
 <main class="stage">
 
@@ -44,12 +46,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 .ab .lg{width:74px;height:74px;border:3px solid var(--lt);transform:rotate(45deg);display:grid;place-items:center;margin:8px auto 34px}
 .ab .lg::after{content:"";width:26px;height:26px;background:var(--gl)}
 .cur .ab .lg{animation:spin 1.3s cubic-bezier(.2,.7,.2,1) both}@keyframes spin{from{transform:rotate(-135deg) scale(.4);opacity:0}}
+.abl{height:clamp(96px,16vh,130px);width:auto;display:block;margin:0 auto 18px}.cur .abl{animation:rise2 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes rise2{from{opacity:0;transform:translateY(18px) scale(.85)}}
 .ab .lab{color:var(--gl2);font-weight:800;font-size:16px}
 .full{justify-self:center;display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:999px;border:1.5px solid #ffffff55;color:var(--lt);font-weight:800;font-size:16px;text-decoration:none}
 .ab p{color:var(--lt);font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.75;margin-top:10px}
 </style>
 <section class="step cur ab" data-dark="1" data-next="أكمل">
-<div><div class="lg" aria-hidden="true"></div><div class="lab">من نحن</div><h1>أهلًا <span class="g">بشركائنا</span></h1>
+<div><img class="abl" src="../img/kanaf-logo-light.png" alt="كَنَف"><div class="lab">من نحن</div><h1>أهلًا <span class="g">بشركائنا</span></h1>
 <p>كَنَف بيتُ سندٍ لأسر الشهداء والأسرى والمفقودين في غزة؛ نروي حكايتهم بكرامة، ونبني حولهم سندًا دائمًا مع التجار والمؤسسات وأهل الخير.</p></div>
 <a class="full" href="https://mtr0597184987-design.github.io/kanaf/" target="_blank" rel="noopener">تعرّف علينا أكثر: افتح موقعنا الكامل ↖</a>
 </section>

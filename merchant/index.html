@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كن شريك الوفاء | كَنَف</title>
+<link rel="icon" href="../img/favicon-64.png" type="image/png">
 <meta name="claude:search" content="صفحة دعائية استعراضية للتجار تُفتح بمسح رمز QR: شاشات كاملة بعبارات قصيرة متحركة، وشريط حملات كَنَف، واختيار دور التاجر بلمسة، وشارة شريك الوفاء، وزر واتساب. أخضر داكن وذهبي بخط تجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@700&display=swap">
@@ -24,6 +25,7 @@ body{background:var(--pk);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif
 .on .rv{opacity:1;transform:none}.on .rv.d1{transition-delay:.25s}.on .rv.d2{transition-delay:.5s}.on .rv.d3{transition-delay:.75s}
 .dia{width:64px;height:64px;border:3px solid var(--ink);transform:rotate(45deg);display:grid;place-items:center;margin:0 auto 34px}
 .dia::after{content:"";width:22px;height:22px;background:var(--gl)}
+.mlogo{height:clamp(110px,18vh,150px);width:auto;display:block;margin:0 auto 26px}.on .mlogo{animation:spin2 1.2s cubic-bezier(.2,.7,.2,1) both}@keyframes spin2{from{opacity:0;transform:translateY(20px) scale(.85)}}
 .on>div>.dia{animation:spin 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes spin{from{transform:rotate(-135deg) scale(.4);opacity:0}}
 .hint{position:absolute;bottom:26px;inset-inline:0;font-size:14px;color:#f3f1ea99;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -38,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gl2);outline-offset
 
 <section class="scr pat" style="background:radial-gradient(ellipse at 50% 30%,#0f5f53,var(--pk) 70%)">
 <div>
-<div class="dia" aria-hidden="true"></div>
+<img class="mlogo" src="../img/kanaf-logo-light.png" alt="كَنَف">
 <p class="sm rv" id="hi" style="margin:0 0 10px">أهلًا بكم</p>
 <h1 class="big rv d1">يا أهل الخير<br><span class="gold">هنا يبدأ الوفاء</span></h1>
 </div>
@@ -143,7 +145,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gl2);outline-offset
 </style>
 <section class="scr" style="background:radial-gradient(circle at 50% 40%,#123a34,#05211d 70%)">
 <div>
-<div class="badge" aria-hidden="true"><div class="dia"></div><b>شريك<br>الوفاء</b><small>كَنَف</small></div>
+<div class="badge" aria-hidden="true"><img src="../img/kanaf-logo-light.png" alt="" style="height:64px;width:auto;margin-bottom:8px"><b>شريك<br>الوفاء</b></div>
 <h2 class="mid rv d1">اسمك على الواجهة<br><span class="gold">وأثرك في البيوت</span></h2>
 </div>
 </section>
