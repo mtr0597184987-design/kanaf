@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إضافة منشور | كَنَف</title>
+<meta name="claude:search" content="صفحة داخلية لفريق كنف لإضافة خبر أو نشاط أو توثيق إلى المركز الإعلامي في الموقع: نموذج بالنوع والتاريخ والعنوان والنص والصور ورابط الفيديو والمنشور، مع معاينة، ثم تنزيل ملف news.json المحدث ورفعه مع الصور إلى GitHub.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f3ec;--card:#fff;--ink:#17211f;--mute:#66716e;--pd:#0a4a41;--gl:#c8963e;--line:#e2ddd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,Tahoma,sans-serif}
+.w{max-width:760px;margin:auto;padding:24px 18px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+label{display:grid;gap:6px;font-weight:700;margin-bottom:14px}
+input,select,textarea{font:16px Tajawal,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:150px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.hint{font-weight:500;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:12px;border:0;background:var(--pd);color:#fff;font:800 17px Tajawal,sans-serif;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gl);color:#1d1404}.btn.line{background:transparent;color:var(--pd);border:1.5px solid var(--pd)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs img{width:90px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+ol{margin:0;padding-inline-start:22px}li{margin-bottom:10px}
+.list{display:grid;gap:8px}.it{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.it small{color:var(--mute)}.it button{border:0;background:none;color:#a33;font:700 14px Tajawal,sans-serif;cursor:pointer}
+#toast{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:auto;background:#0a2420;color:#fff;padding:12px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gl);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>إضافة منشور إلى الموقع</h1>
+<p class="hint" style="margin:0">انسخ ما نشرته على منصات التواصل إلى هنا، فيظهر في "المركز الإعلامي" بالموقع.</p>
+
+<div class="card">
+<div class="row">
+<label>النوع<select id="type"><option>خبر</option><option>نشاط</option><option>توثيق</option></select></label>
+<label>التاريخ<input id="date" type="date"></label>
+</div>
+<label>العنوان<input id="title" placeholder="عنوان قصير وواضح"></label>
+<label>النص<textarea id="text" placeholder="الصق هنا نص المنشور"></textarea></label>
+<label>الصور <span class="hint">اختر صور المنشور من جهازك (ستُرفع لاحقًا إلى مجلد img)</span><input id="imgs" type="file" accept="image/*" multiple></label>
+<div class="thumbs" id="thumbs"></div>
+<label style="margin-top:14px">رابط فيديو يوتيوب <span class="hint">اختياري</span><input id="video" inputmode="url" placeholder="https://youtu.be/..."></label>
+<label>رابط المنشور على منصاتنا <span class="hint">اختياري: فيسبوك أو إنستغرام أو غيرها</span><input id="link" inputmode="url" placeholder="https://..."></label>
+<div class="acts"><button class="btn" id="add" type="button">أضف إلى القائمة</button></div>
+</div>
+
+<div class="card">
+<h2>المنشورات في الموقع</h2>
+<div class="list" id="list"></div>
+</div>
+
+<div class="card">
+<h2>انشرها على الموقع</h2>
+<ol>
+<li><button class="btn gold" id="dl" type="button">نزّل ملف news.json الجديد</button></li>
+<li>ارفع الصور إلى مجلد img: <a class="btn line" href="https://github.com/mtr0597184987-design/kanaf/upload/main/img" target="_blank" rel="noopener">رفع الصور</a></li>
+<li>ارفع ملف news.json إلى الصفحة الرئيسية للمستودع (يستبدل القديم): <a class="btn line" href="https://github.com/mtr0597184987-design/kanaf/upload/main" target="_blank" rel="noopener">رفع news.json</a></li>
+<li>اضغط Commit changes، وبعد دقيقة يظهر المنشور في الموقع.</li>
+</ol>
+</div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=q=>document.querySelector(q);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2600)};
+let NEWS=[],files=[];
+$('#date').value=new Date().toISOString().slice(0,10);
+const safe=n=>n.replace(/\s+/g,'-').replace(/[^\w.\-\u0600-\u06FF]/g,'');
+function list(){$('#list').innerHTML=NEWS.length?NEWS.map((n,i)=>`<div class="it"><span><b>${n.title.replace(/</g,'&lt;')}</b><br><small>${n.type} · ${n.date}${n.sample?' · نموذج':''}</small></span><button type="button" data-del="${i}">حذف</button></div>`).join(''):'<p class="hint" style="margin:0">لا توجد منشورات.</p>'}
+(async()=>{for(const u of ['../news.json','https://mtr0597184987-design.github.io/kanaf/news.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){NEWS=await r.json();break}}catch(_){}}list()})();
+$('#imgs').onchange=()=>{files=[...$('#imgs').files];$('#thumbs').innerHTML=files.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')};
+$('#add').onclick=()=>{const title=$('#title').value.trim(),text=$('#text').value.trim();
+ if(!title||!text){toast('اكتب العنوان والنص');return}
+ const stamp=Date.now().toString(36);
+ NEWS=NEWS.filter(n=>!n.sample);
+ NEWS.unshift({id:'n'+stamp,date:$('#date').value,type:$('#type').value,title,text,images:files.map(f=>'img/'+safe(f.name)),video:$('#video').value.trim(),link:$('#link').value.trim()});
+ list();toast('أُضيف. لا تنسَ تنزيل الملف ورفعه مع الصور');
+ if(files.some(f=>safe(f.name)!==f.name))toast('غيّرنا أسماء بعض الصور، فارفعها بالأسماء الظاهرة في الملف');
+ ['#title','#text','#video','#link'].forEach(q=>$(q).value='');$('#imgs').value='';files=[];$('#thumbs').innerHTML=''};
+$('#list').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;NEWS.splice(+b.dataset.del,1);list()};
+$('#dl').onclick=()=>{const blob=new Blob([JSON.stringify(NEWS,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='news.json';a.click();toast('نُزّل الملف news.json')};
+}
+</script>
+</body>
+</html>
