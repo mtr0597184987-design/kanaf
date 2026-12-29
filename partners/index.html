@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شراكتنا | كَنَف</title>
-<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات تُفتح بمسح رمز QR: يسحب الممثل ملصقات الحملات ليختار حملته، ثم يختار ما تقدمه مؤسسته، فتظهر بطاقة شراكة أنيقة باسمها مع زر واتساب. خلفية كريمية وأخضر داكن وذهبي بخط تجوال.">
+<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات تُفتح بمسح رمز QR: تبدأ بتعريف مصغر بكَنَف وعدّاد ثلاثة عشر ألف أسرة بين شهداء وأسرى ومفقودين وركائزها، ثم يسحب الممثل ملصقات الحملات ليختار حملته، ثم يختار ما تقدمه مؤسسته، فتظهر بطاقة شراكة أنيقة باسمها مع زر واتساب. خلفية كريمية وأخضر داكن وذهبي بخط تجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
 <style>
@@ -42,7 +42,7 @@ body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45de
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div></header>
+<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
 
 <main class="stage" id="stage">
 
@@ -59,7 +59,24 @@ body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45de
 .pn{font-weight:900;font-size:clamp(28px,8vw,38px);line-height:1.1}.pt{margin-top:10px;display:inline-block;border-top:2px solid var(--gl2);padding-top:6px;font-size:14px;font-weight:700;opacity:.9}
 .sw{font-size:14px;color:var(--mute)}
 </style>
-<section class="step cur" data-s="0" aria-label="اختيار الحملة">
+<style>
+.cnt{font-weight:900;font-size:clamp(90px,28vw,150px);line-height:1;color:#e3b868;font-variant-numeric:tabular-nums}
+.cntl{font-weight:900;font-size:clamp(28px,8vw,40px);color:#f3f1ea;margin-top:2px}
+.cnts{color:#f3f1eacc;font-size:18px;font-weight:700;margin-top:6px}
+.pil{display:grid;gap:10px;margin-top:6px}
+.pb{display:grid;text-align:start;padding:14px 18px;border-radius:16px;border:1.5px solid #ffffff26;background:#ffffff08;color:#f3f1ea;font:inherit;cursor:pointer;transition:background .3s,border-color .3s}
+.pb b{font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pb b::after{content:"+";color:#e3b868;font-size:22px;transition:transform .3s}
+.pb span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;color:#f3f1eacc;font-size:15.5px;font-weight:500}
+.pb span>i{overflow:hidden;font-style:normal}
+.pb[aria-expanded=true]{background:#c8963e1f;border-color:#c8963e}.pb[aria-expanded=true] b::after{transform:rotate(45deg)}
+.pb[aria-expanded=true] span{grid-template-rows:1fr;margin-top:6px}
+</style>
+<section class="step cur" data-s="0" aria-label="تعريف بكَنَف">
+<div><div class="cnt" id="cnt">0</div><div class="cntl">ألف أسرة</div><div class="cnts">بين شهداء وأسرى ومفقودين، في كنف كَنَف</div></div>
+<div class="pil" id="pil"></div>
+</section>
+<section class="step" data-s="1" aria-label="اختيار الحملة">
 <h1>شراكة <span class="g">تليق بكم</span></h1>
 <p class="sub">اختر الحملة التي تحمل اسمكم</p>
 <div class="rail" id="rail"></div>
@@ -72,7 +89,7 @@ body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45de
 .gt svg{width:30px;height:30px;stroke:var(--pd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:.25s}
 .gt[aria-pressed=true]{background:var(--pd);border-color:var(--pd);color:#fff;transform:translateY(-3px)}.gt[aria-pressed=true] svg{stroke:var(--gl2)}
 </style>
-<section class="step" data-s="1" aria-label="مساهمة المؤسسة">
+<section class="step" data-s="2" aria-label="مساهمة المؤسسة">
 <h2>بماذا <span class="g">تساهمون؟</span></h2>
 <div class="gv" id="gv"></div>
 </section>
@@ -93,7 +110,7 @@ body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45de
 .acts{display:grid;gap:10px}
 .lnk{color:var(--mute);font-size:15px;font-weight:700;background:none;border:0;cursor:pointer;font-family:inherit}
 </style>
-<section class="step" data-s="2" aria-label="بطاقة الشراكة">
+<section class="step" data-s="3" aria-label="بطاقة الشراكة">
 <div class="burst" id="burst" aria-hidden="true"></div>
 <div class="cert" id="cert">
 <div class="dm" aria-hidden="true"></div>
@@ -111,7 +128,7 @@ body.dk{background-color:#0a4a41;background-image:repeating-linear-gradient(45de
 </main>
 
 <footer style="display:grid;gap:6px">
-<button class="btn" id="next" type="button">هذه حملتنا</button>
+<button class="btn" id="next" type="button">اكتشف حملاتنا</button>
 <button class="back" id="back" type="button">رجوع</button>
 </footer>
 </div>
@@ -140,23 +157,28 @@ rail.addEventListener('click',e=>{const p=e.target.closest('.pc');if(p)p.scrollI
 
 $('#gv').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const i=+b.dataset.g;gs.has(i)?gs.delete(i):gs.add(i);b.setAttribute('aria-pressed',gs.has(i));btn()};
 
-function btn(){const n=$('#next');n.style.display=s===2?'none':'flex';
+function btn(){const n=$('#next');n.style.display=s===3?'none':'flex';
  n.disabled=false;
- n.textContent=s===0?'هذه حملتنا':'اصنع بطاقة شراكتنا';
- $('#back').classList.toggle('show',s===1);
+ n.textContent=['اكتشف حملاتنا','هذه حملتنا','اصنع بطاقة شراكتنا'][s]||'';
+ $('#back').classList.toggle('show',s===1||s===2);
  document.querySelectorAll('#prog i').forEach((d,i)=>d.classList.toggle('on',i<=s))}
 
-function go(d){s=Math.max(0,Math.min(2,s+d));
+function go(d){s=Math.max(0,Math.min(3,s+d));
  steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});
- document.body.classList.toggle('dk',s===1);if(s===2)build();btn()}
+ document.body.classList.toggle('dk',s===0||s===2);if(s===3)build();btn()}
 function build(){const g=[...gs].map(i=>G[i][0]);$('#cO').textContent=org();$('#cC').textContent='حملة '+P[pi][0];
  $('#cG').style.display=g.length?'':'none';$('#cG').innerHTML=g.map(x=>`<span>${x}</span>`).join('');
  const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+'\nالحملة: '+P[pi][0]+(g.length?'\nمساهمتنا: '+g.join('، '):'');
  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
  const b=$('#burst');b.innerHTML=b.innerHTML}
 $('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);
-$('#again').onclick=()=>{s=1;go(-1)};
+$('#again').onclick=()=>{s=2;go(-1)};
 
+const PIL=[['نروي بكرامة','قصص موثقة بموافقة أصحابها، تُظهر الصمود لا البؤس.'],['نُسند بالشراكة','شراكات مع التجار والمؤسسات، بأثر معلن لكل مساهمة.'],['لا ننسى','قضايا الأسرى والمفقودين حاضرة دائمًا.']];
+$('#pil').innerHTML=PIL.map(([t,d],i)=>`<button class="pb" type="button" aria-expanded="${i===0}"><b>${t}</b><span><i>${d}</i></span></button>`).join('');
+$('#pil').onclick=e=>{const b=e.target.closest('.pb');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!o)};
+(function(){const el=$('#cnt');if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=13;return}const t0=performance.now()+300,D=1800;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=Math.round(13*e);if(k<1)requestAnimationFrame(f)})(performance.now())})();
+document.body.classList.add('dk');
 btn();
 }
 </script>

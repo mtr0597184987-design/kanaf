@@ -44,6 +44,35 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gl2);outline-offset
 <span class="hint" aria-hidden="true">اسحب للأعلى</span>
 </section>
 
+
+<style>
+.cnt{font-weight:900;font-size:clamp(96px,30vw,180px);line-height:1;color:var(--gl2);font-variant-numeric:tabular-nums}
+.cntl{font-weight:900;font-size:clamp(34px,9vw,60px);margin-top:4px}
+.pil{display:grid;gap:12px;max-width:460px;margin:30px auto 0}
+.pb{display:grid;gap:0;text-align:start;padding:20px 22px;border-radius:18px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--ink);font:inherit;cursor:pointer;transition:background .3s,border-color .3s}
+.pb b{font-size:clamp(22px,6vw,26px);font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pb b::after{content:"+";color:var(--gl2);font-size:26px;transition:transform .3s}
+.pb span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;color:#f3f1eacc;font-size:17px;font-weight:500}
+.pb span>i{overflow:hidden;font-style:normal}
+.pb[aria-expanded=true]{background:#c8963e1f;border-color:var(--gl)}.pb[aria-expanded=true] b::after{transform:rotate(45deg)}
+.pb[aria-expanded=true] span{grid-template-rows:1fr;margin-top:8px}
+.site{display:inline-block;margin-top:26px;color:var(--gl2);font-weight:800;font-size:17px;text-decoration:none;border-bottom:2px solid #c8963e66;padding-bottom:3px}
+</style>
+<section class="scr pat" style="background:radial-gradient(circle at 50% 45%,#0f5f53,#05211d 75%)" id="who">
+<div>
+<p class="sm rv" style="margin:0 0 6px">في كنف كَنَف</p>
+<div class="cnt rv d1" id="cnt">0</div>
+<div class="cntl rv d1">ألف أسرة</div>
+<p class="mid rv d2" style="font-size:clamp(22px,6vw,34px);margin-top:12px;color:#f3f1eacc">بين شهداء وأسرى ومفقودين</p>
+</div>
+</section>
+<section class="scr" style="background:#071f1b">
+<div style="width:100%">
+<h2 class="mid rv">من <span class="gold">نحن</span></h2>
+<div class="pil rv d1" id="pil"></div>
+<a class="site rv d2" href="../">تعرّف على كَنَف أكثر</a>
+</div>
+</section>
 <section class="scr" style="background:#071f1b"><h2 class="mid rv">خلف كل باب في غزة<br><span class="gold">غائب</span></h2></section>
 <section class="scr pat" style="background:var(--pd)"><h2 class="mid rv">وأسرة تنتظر<br><span class="gold">من يقف معها</span></h2></section>
 <section class="scr" style="background:#071f1b"><div><h2 class="big rv">وأنت..</h2><p class="mid rv d2 gold" style="margin-top:8px">أقرب الناس إليها</p></div></section>
@@ -119,8 +148,12 @@ try{const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();
 function upd(){const r=[...sel].map(i=>ROLES[i][0]);$('#picked').textContent=r.length?'دورك: '+r.join(' · '):'';
  const m='السلام عليكم، نرغب في أن نكون شركاء الوفاء مع كَنَف.'+(shop?'\nاسم المحل: '+shop:'')+(r.length?'\nالدور: '+r.join('، '):'');
  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+const PIL=[['نروي بكرامة','قصص موثقة بموافقة أصحابها، تُظهر الصمود لا البؤس.'],['نُسند بالشراكة','شراكات مع التجار والمؤسسات، بأثر معلن لكل مساهمة.'],['لا ننسى','قضايا الأسرى والمفقودين حاضرة دائمًا.']];
+$('#pil').innerHTML=PIL.map(([t,d],i)=>`<button class="pb" type="button" aria-expanded="${i===0}"><b>${t}</b><span><i>${d}</i></span></button>`).join('');
+$('#pil').onclick=e=>{const b=e.target.closest('.pb');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!o)};
+function count(el,to){if(el.dataset.d)return;el.dataset.d=1;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to;return}const t0=performance.now(),D=1800;(function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(t0)}
 upd();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.3});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.id==='who')setTimeout(()=>count($('#cnt'),13),300)}}),{threshold:.3});
 document.querySelectorAll('.scr').forEach(s=>io.observe(s));
 }
 </script>
