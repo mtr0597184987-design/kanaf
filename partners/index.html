@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شراكتنا | كَنَف</title>
-<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات تُفتح بمسح رمز QR: ثلاث خطوات بسيطة، يكتب الممثل اسم مؤسسته فيتشكل شعار مشترك مع كَنَف، ثم يسحب ملصقات الحملات ليختار حملته، ثم يختار ما تقدمه مؤسسته، فتظهر بطاقة شراكة أنيقة باسمها مع زر واتساب. خلفية كريمية وأخضر داكن وذهبي بخط تجوال.">
+<meta name="claude:search" content="تجربة شراكة تفاعلية للمؤسسات تُفتح بمسح رمز QR: يسحب الممثل ملصقات الحملات ليختار حملته، ثم يختار ما تقدمه مؤسسته، فتظهر بطاقة شراكة أنيقة باسمها مع زر واتساب. خلفية كريمية وأخضر داكن وذهبي بخط تجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
 <style>
@@ -32,23 +32,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
+<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div></header>
 
 <main class="stage" id="stage">
 
-<style>
-.lock{display:flex;align-items:center;justify-content:center;gap:14px;min-height:84px;margin-top:6px}
-.lock .k{font-weight:900;font-size:30px;color:var(--pd)}
-.lock .x{color:var(--gl);font-size:28px;font-weight:900;transition:transform .5s}
-.lock .o{font-weight:900;font-size:24px;color:var(--ink);background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:10px 16px;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:.4s}
-.lock.has .o{border:1.5px solid var(--gl);box-shadow:0 10px 30px #c8963e33}.lock.has .x{transform:rotate(90deg)}
-.inp{width:100%;font:700 20px Tajawal,sans-serif;text-align:center;padding:18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-</style>
-<section class="step cur" data-s="0" aria-label="اسم المؤسسة">
-<h1>لنصنع<br><span class="g">شراكة تليق بكم</span></h1>
-<div class="lock" id="lock"><span class="k">كَنَف</span><span class="x">×</span><span class="o" id="lo">مؤسستكم</span></div>
-<label><span style="position:absolute;width:1px;height:1px;overflow:hidden">اسم المؤسسة</span><input class="inp" id="org" autocomplete="organization" placeholder="اسم مؤسستك (اختياري)"></label>
-</section>
 
 <style>
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12%;margin-inline:-20px;scrollbar-width:none}
@@ -62,8 +49,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .pn{font-weight:900;font-size:clamp(28px,8vw,38px);line-height:1.1}.pt{margin-top:10px;display:inline-block;border-top:2px solid var(--gl2);padding-top:6px;font-size:14px;font-weight:700;opacity:.9}
 .sw{font-size:14px;color:var(--mute)}
 </style>
-<section class="step" data-s="1" aria-label="اختيار الحملة">
-<h2>اختر <span class="g">حملتكم</span></h2>
+<section class="step cur" data-s="0" aria-label="اختيار الحملة">
+<h1>شراكة <span class="g">تليق بكم</span></h1>
+<p class="sub">اختر الحملة التي تحمل اسمكم</p>
 <div class="rail" id="rail"></div>
 <p class="sw">اسحب لترى الحملات</p>
 </section>
@@ -74,7 +62,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .gt svg{width:30px;height:30px;stroke:var(--pd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:.25s}
 .gt[aria-pressed=true]{background:var(--pd);border-color:var(--pd);color:#fff;transform:translateY(-3px)}.gt[aria-pressed=true] svg{stroke:var(--gl2)}
 </style>
-<section class="step" data-s="2" aria-label="ما تقدمه المؤسسة">
+<section class="step" data-s="1" aria-label="ما تقدمه المؤسسة">
 <h2>ماذا <span class="g">تقدمون؟</span></h2>
 <p class="sub">اختر ما يناسبكم</p>
 <div class="gv" id="gv"></div>
@@ -96,7 +84,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .acts{display:grid;gap:10px}
 .lnk{color:var(--mute);font-size:15px;font-weight:700;background:none;border:0;cursor:pointer;font-family:inherit}
 </style>
-<section class="step" data-s="3" aria-label="بطاقة الشراكة">
+<section class="step" data-s="2" aria-label="بطاقة الشراكة">
 <div class="burst" id="burst" aria-hidden="true"></div>
 <div class="cert" id="cert">
 <div class="dm" aria-hidden="true"></div>
@@ -114,7 +102,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </main>
 
 <footer style="display:grid;gap:6px">
-<button class="btn" id="next" type="button" disabled>التالي</button>
+<button class="btn" id="next" type="button">هذه حملتنا</button>
 <button class="back" id="back" type="button">رجوع</button>
 </footer>
 </div>
@@ -128,15 +116,12 @@ const I={fund:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-
 const G=[['تمويل','fund'],['خبرة','exp'],['تطوع','vol'],['إعلام','media'],['فرص عمل','job'],['دعم عيني','box']];
 const $=s=>document.querySelector(s),steps=[...document.querySelectorAll('.step')],gs=new Set();
 let s=0,pi=0;
-const org=()=>$('#org').value.trim()||'مؤسستكم';
+const org=()=>'مؤسستكم';
 
 $('#rail').innerHTML=P.map((p,i)=>`<div class="pc${i?'':' act'}" data-i="${i}" style="background:${p[2]}"><div class="pl"><span>كَنَف</span><span class="x">×</span><span class="on">مؤسستكم</span></div><div><div class="pn">${p[0]}</div><span class="pt">${p[1]}</span></div></div>`).join('');
 $('#gv').innerHTML=G.map(([n,ic],i)=>`<button class="gt" type="button" aria-pressed="false" data-g="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg>${n}</button>`).join('');
 $('#burst').innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=120+Math.random()*120;return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${Math.random()*.2}s;background:${i%3?'#c8963e':'#0a4a41'}"></i>`}).join('');
 
-$('#org').addEventListener('input',()=>{const v=$('#org').value.trim();$('#lo').textContent=v||'مؤسستكم';$('#lock').classList.toggle('has',!!v);
- document.querySelectorAll('.pc .on').forEach(e=>e.textContent=org());btn()});
-$('#org').addEventListener('keydown',e=>{if(e.key==='Enter')go(1)});
 
 const rail=$('#rail');
 rail.addEventListener('scroll',()=>{const c=rail.getBoundingClientRect(),mid=c.left+c.width/2;let best=0,bd=1e9;
@@ -146,25 +131,23 @@ rail.addEventListener('click',e=>{const p=e.target.closest('.pc');if(p)p.scrollI
 
 $('#gv').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const i=+b.dataset.g;gs.has(i)?gs.delete(i):gs.add(i);b.setAttribute('aria-pressed',gs.has(i));btn()};
 
-function btn(){const n=$('#next');n.style.display=s===3?'none':'flex';
+function btn(){const n=$('#next');n.style.display=s===2?'none':'flex';
  n.disabled=false;
- n.textContent=s===0?($('#org').value.trim()?'التالي':'ابدأ'):s===1?'هذه حملتنا':'اصنع بطاقة شراكتنا';
- $('#back').classList.toggle('show',s>0&&s<3);
+ n.textContent=s===0?'هذه حملتنا':'اصنع بطاقة شراكتنا';
+ $('#back').classList.toggle('show',s===1);
  document.querySelectorAll('#prog i').forEach((d,i)=>d.classList.toggle('on',i<=s))}
 
-function go(d){s=Math.max(0,Math.min(3,s+d));
+function go(d){s=Math.max(0,Math.min(2,s+d));
  steps.forEach((el,i)=>{el.classList.toggle('cur',i===s);el.classList.toggle('past',i<s)});
- if(s===3)build();btn();
- if(s===0)setTimeout(()=>$('#org').focus(),400)}
+ if(s===2)build();btn()}
 function build(){const g=[...gs].map(i=>G[i][0]);$('#cO').textContent=org();$('#cC').textContent='حملة '+P[pi][0];
  $('#cG').style.display=g.length?'':'none';$('#cG').innerHTML=g.map(x=>`<span>${x}</span>`).join('');
- const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+($('#org').value.trim()?'\nالمؤسسة: '+org():'')+'\nالحملة: '+P[pi][0]+(g.length?'\nما نقدمه: '+g.join('، '):'');
+ const m='السلام عليكم، نرغب في الشراكة مع كَنَف.'+'\nالحملة: '+P[pi][0]+(g.length?'\nما نقدمه: '+g.join('، '):'');
  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
  const b=$('#burst');b.innerHTML=b.innerHTML}
 $('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);
 $('#again').onclick=()=>{s=1;go(-1)};
 
-try{const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(h&&h.length<60){$('#org').value=h;$('#org').dispatchEvent(new Event('input'))}}catch(_){}
 btn();
 }
 </script>
