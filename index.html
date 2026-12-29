@@ -45,15 +45,20 @@ svg.i{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 </div></header>
 
 <style>
-.hero{position:relative;background:var(--pd);color:#fff;overflow:hidden}
+.hero{position:relative;background:var(--pd);color:#fff;overflow:hidden;padding:0}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 26px)}
-.hero .w{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px;align-items:center;padding-block:clamp(60px,9vw,110px)}
-.hero small{color:var(--gl);font-weight:700;font-size:16px;letter-spacing:0}.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin:14px 0 18px;line-height:1.15}
-.hero p{font-size:clamp(18px,2vw,21px);color:#ffffffd6;max-width:44ch;margin:0 0 30px;font-weight:300}.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.fc{background:#ffffff0d;border:1px solid #ffffff26;padding:30px;display:grid;gap:14px}
-.fc .lab{display:inline-block;justify-self:start;background:var(--gl);color:#1d1404;font-weight:700;font-size:13.5px;padding:3px 12px}
-.fc h2{font-size:clamp(28px,3vw,36px)}.fc p{margin:0;color:#ffffffcc;font-size:17px}
-.fc .ways{display:grid;gap:8px;margin:4px 0 6px;padding:0;list-style:none}.fc li{display:flex;gap:10px;align-items:baseline;font-size:16px}.fc li::before{content:"";width:7px;height:7px;background:var(--gl);transform:rotate(45deg);flex:none}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:clamp(30px,5vw,70px);align-items:center;min-height:calc(100svh - 116px);padding-block:clamp(36px,6vh,80px)}
+.hero small{color:var(--gl);font-weight:700;font-size:clamp(16px,1.4vw,20px)}
+.hero h1{font-size:clamp(46px,min(6.6vw,10.5vh),104px);font-weight:800;margin:clamp(10px,1.5vh,18px) 0 clamp(16px,2.4vh,26px);line-height:1.12}
+.hero p{font-size:clamp(18px,min(1.75vw,2.9vh),25px);color:#ffffffd6;max-width:38ch;margin:0 0 clamp(24px,3.5vh,38px);font-weight:400;line-height:1.75}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}.hero .cta .btn{min-height:clamp(50px,6vh,60px);padding-inline:clamp(22px,2.4vw,34px);font-size:clamp(16px,1.3vw,19px)}
+.fc{background:#ffffff0d;border:1px solid #ffffff26;padding:clamp(20px,2vw,26px);display:grid;gap:10px;max-width:420px;justify-self:end;backdrop-filter:blur(2px)}
+.fc .lab{display:inline-block;justify-self:start;background:var(--gl);color:#1d1404;font-weight:700;font-size:13px;padding:2px 11px}
+.fc h2{font-size:clamp(22px,1.9vw,27px)}.fc p{margin:0;color:#ffffffcc;font-size:15.5px;line-height:1.7}
+.fc .ways{display:grid;gap:6px;margin:2px 0 4px;padding:0;list-style:none}.fc li{display:flex;gap:9px;align-items:baseline;font-size:14.5px}.fc li::before{content:"";width:6px;height:6px;background:var(--gl);transform:rotate(45deg);flex:none}
+.fc .btn{min-height:42px;padding:8px 16px;font-size:14.5px}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;min-height:0;padding-block:44px 40px;gap:30px}.fc{justify-self:stretch;max-width:none}.hero h1{font-size:clamp(44px,12.5vw,64px)}.hero p{font-size:clamp(17px,4.6vw,20px)}.hero .cta .btn{flex:1 1 auto}}
+@media(max-height:720px) and (min-width:901px){.hero .w{min-height:0}}
 </style>
 <section class="hero" id="top"><div class="w">
 <div>
