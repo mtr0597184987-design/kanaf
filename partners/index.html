@@ -18,6 +18,7 @@ body.dk{background-color:var(--pd);background-image:repeating-linear-gradient(45
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--pd);transition:color .5s}
 .dm{width:22px;height:22px;border:2px solid currentColor;transform:rotate(45deg);display:grid;place-items:center}.dm::after{content:"";width:8px;height:8px;background:var(--gl)}
 .prog{display:flex;gap:7px}.prog i{width:8px;height:8px;transform:rotate(45deg);background:var(--line);transition:.35s}.prog i.on{background:var(--gl);transform:rotate(45deg) scale(1.25)}
+.site{font-size:14px;font-weight:800;color:var(--pd);text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px}.dk .site{color:var(--gl2)}
 .dk .brand{color:var(--lt)}.dk .prog i:not(.on){background:#ffffff30}
 .stage{position:relative;overflow:hidden}
 .step{position:absolute;inset:0;display:grid;align-content:center;gap:18px;text-align:center;opacity:0;transform:translateX(-40px);pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:6px 2px}
@@ -34,7 +35,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 </head>
 <body class="dk">
 <div class="app">
-<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div class="prog" id="prog" aria-hidden="true"></div></header>
+<header class="top"><div class="brand"><span class="dm" aria-hidden="true"></span>كَنَف</div><div style="display:flex;align-items:center;gap:14px"><div class="prog" id="prog" aria-hidden="true"></div><a class="site" href="https://mtr0597184987-design.github.io/kanaf/" target="_blank" rel="noopener">الموقع</a></div></header>
 
 <main class="stage">
 
@@ -44,11 +45,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gl);outline-offset:
 .ab .lg::after{content:"";width:26px;height:26px;background:var(--gl)}
 .cur .ab .lg{animation:spin 1.3s cubic-bezier(.2,.7,.2,1) both}@keyframes spin{from{transform:rotate(-135deg) scale(.4);opacity:0}}
 .ab .lab{color:var(--gl2);font-weight:800;font-size:16px}
+.full{justify-self:center;display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:999px;border:1.5px solid #ffffff55;color:var(--lt);font-weight:800;font-size:16px;text-decoration:none}
 .ab p{color:var(--lt);font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.75;margin-top:10px}
 </style>
-<section class="step cur ab" data-dark="1" data-next="تعرّف علينا أكثر">
+<section class="step cur ab" data-dark="1" data-next="أكمل">
 <div><div class="lg" aria-hidden="true"></div><div class="lab">من نحن</div><h1>أهلًا <span class="g">بشركائنا</span></h1>
 <p>كَنَف بيتُ سندٍ لأسر الشهداء والأسرى والمفقودين في غزة؛ نروي حكايتهم بكرامة، ونبني حولهم سندًا دائمًا مع التجار والمؤسسات وأهل الخير.</p></div>
+<a class="full" href="https://mtr0597184987-design.github.io/kanaf/" target="_blank" rel="noopener">تعرّف علينا أكثر: افتح موقعنا الكامل ↖</a>
 </section>
 
 <!-- 0 intro -->
